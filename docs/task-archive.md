@@ -1,0 +1,25 @@
+# Task Archive：方案 A+「商務實戰 × WSET 紅酒雙視角架構」
+
+- **結案日期**：2026-11-28
+- **最終驗收輪次**：Round 2
+- **最終成熟度總分**：**9.4 / 10.0**（五維度：1.9 / 1.9 / 1.9 / 1.8 / 1.9，零上市紅線）
+- **靜態建置驗證**：`npx tsc --noEmit`、`npm run lint`、`npm run test -- --run`（15/15 通過）、`npm run build`（23/23 靜態頁生成）全數通過。
+
+## 已完成並驗收通過之任務紀錄
+
+- [x] **Step 1：擴充紅酒與 WSET 核心型別定義**（`src/types/content.ts`）
+  - 新增 `WsetScaleLevel`, `WsetBodyLevel`, `WsetFinishLevel`, `WsetSatProfile`, `WineWsetMetadata` 與 6 組課程／進度模型型別，並以可選欄位擴充 `WineNote` 與 `GrapeVarietyProfile`。
+- [x] **Step 2：補齊 WSET 8 大紅葡萄資料與卡片商務／考點區塊**（`src/data/grape-varieties.ts`, `src/components/grape-profile-card.tsx`）
+  - 補齊 7 支既有紅葡萄並新增 `Grenache / Garnacha` 湊齊 WSET L2 8 大核心紅葡萄；Round 2 修正全部 WSET 產區、氣候、香氣與商場情境準確性。
+- [x] **Step 3：建立 WSET 紅酒與商務實戰靜態知識庫**（`src/data/wset-red-wine.ts`）
+  - 建立 4 種商務場景、4 步侍酒禮儀、6 大紅酒產區群、4 大釀造工藝與 12 題雙視角翻卡；Round 2 修正 SAT/TCA 定義、移除寬鬆國家比對詞與錯別字。
+- [x] **Step 4：實作品飲筆記與 WSET 進度自動連動邏輯與單元測試**（`src/lib/wset-progress.ts`, `src/lib/wset-progress.test.ts`）
+  - 實作 `getSatLevelIndex()` 與 `computeWsetRedProgress()`，Round 2 補強顯式 `region_id` / `winemaking_ids` 精準隔離與 12 條 Vitest 測試（全專案共 15/15 通過）。
+- [x] **Step 5：升級紅酒筆記 frontmatter 並整合 SAT × 商務介紹卡元件**（`content/wines/rocca-parelli-appassimento.md`, `src/components/wine-sat-card.tsx`, `src/app/wines/[slug]/page.tsx`）
+  - 補齊南義風乾紅酒之商務話術、SAT 五維量尺與正確一／二／三級香氣歸類，並支援單側缺資料版面自適應。
+- [x] **Step 6：建立「雙視角探索器」與「30 秒翻卡複習」互動元件**（`src/components/wset-dual-explorer.tsx`, `src/components/wset-flashcard-deck.tsx`）
+  - 完成商務速查 Tab、一鍵複製話術、商場／WSET 考照雙視角切換、已解鎖筆記連動、空狀態防呆、>= 44px 觸控標準與無衝突鍵盤快捷鍵（←/→/Space/Enter/Esc）。
+- [x] **Step 7：建立 `/wines/wset` 專屬頁面並串接葡萄酒窖首頁入口**（`src/app/wines/wset/page.tsx`, `src/app/wines/page.tsx`）
+  - 完成 `/wines/wset` SEO `metadata`、4 格修煉進度儀表板（含核心紅葡萄解鎖統計）、零筆記引導橫幅，並於 `/wines` 建立雙入口知識卡片組。
+- [x] **Step 8：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**
+  - 完成全套靜態檢查與安全推送至遠端分支。

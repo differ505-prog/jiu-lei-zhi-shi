@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ContentMetaGrid } from "@/components/content-meta-grid";
 import { MarkdownArticle } from "@/components/markdown-article";
 import { Tag } from "@/components/tag";
+import { WineSatCard } from "@/components/wine-sat-card";
 import { getAllWines, getWineBySlug } from "@/lib/mdx";
 
 interface WineDetailPageProps {
@@ -118,6 +119,8 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
       ) : null}
 
       <ContentMetaGrid items={metaItems} />
+
+      <WineSatCard note={note} />
 
       <section className="rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl">
         <div className="space-y-4">

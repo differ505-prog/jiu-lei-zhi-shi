@@ -6,6 +6,13 @@ interface GrapeProfileCardProps {
 }
 
 export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
+  const hasBusinessBlock = Boolean(
+    profile.businessPitch || profile.bestOccasions?.length,
+  );
+  const hasExamBlock = Boolean(
+    profile.classicRegions?.length || profile.examTip,
+  );
+
   return (
     <article
       id={profile.slug}
@@ -15,6 +22,12 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Tag tone="wine">{profile.category}</Tag>
+            {profile.wsetLevel ? (
+              <Tag tone="amber">WSET {profile.wsetLevel}</Tag>
+            ) : null}
+            {profile.climate ? (
+              <Tag tone="slate">{profile.climate}</Tag>
+            ) : null}
             {profile.aliases.map((alias) => (
               <Tag key={alias} tone="slate">
                 {alias}
@@ -80,6 +93,63 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
             ))}
           </div>
         </section>
+
+        {hasBusinessBlock ? (
+          <section className="space-y-4 rounded-[1.4rem] border border-amber-400/20 bg-amber-500/8 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-amber-300/80">
+              商場一句話
+            </p>
+            {profile.businessPitch ? (
+              <p className="text-sm leading-7 text-amber-50/90">
+                「{profile.businessPitch}」
+              </p>
+            ) : null}
+            {profile.bestOccasions?.length ? (
+              <div className="space-y-2">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-slate-400">
+                  適用商務情境
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {profile.bestOccasions.map((occasion) => (
+                    <Tag key={occasion} tone="amber">
+                      {occasion}
+                    </Tag>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        {hasExamBlock ? (
+          <section className="space-y-4 rounded-[1.4rem] border border-white/8 bg-black/20 p-5">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-slate-500">
+              WSET 經典產區與考點
+            </p>
+            {profile.classicRegions?.length ? (
+              <div className="space-y-2">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
+                  經典產區
+                </p>
+                <ul className="space-y-2 text-sm leading-7 text-slate-300">
+                  {profile.classicRegions.map((region) => (
+                    <li key={region}>- {region}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {profile.examTip ? (
+              <div className="space-y-2 rounded-2xl border border-white/8 bg-white/4 p-4">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-amber-300/80">
+                  考點提示
+                </p>
+                <p className="text-sm leading-7 text-slate-300">
+                  {profile.examTip}
+                </p>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
       </div>
     </article>
   );

@@ -41,33 +41,58 @@ export default async function WinesPage() {
         <div className="rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl">
           <SectionHeading
             eyebrow="Wine Knowledge"
-            title="新增葡萄品種口感指南"
-            description="如果你想先理解 Cabernet Sauvignon、Pinot Noir、Chardonnay、Riesling 等常見葡萄的口感與結構差異，現在可以直接從酒窖入口進去查。"
+            title="兩條路線，一個酒窖"
+            description="想快速上手點酒與飯局話術，走商務實戰地圖；想從品種結構打底，回到葡萄口感圖鑑。兩條路線共用同一份品飲筆記與進度。"
           />
         </div>
 
-        <Link
-          href="/wines/grapes"
-          className="group rounded-[1.85rem] border border-rose-400/20 bg-rose-500/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-rose-500/14"
-        >
-          <div className="space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">
-              Explore Grapes
-            </p>
-            <div className="space-y-2">
-              <h2 className="font-serif text-3xl text-stone-100">
-                各種葡萄的口感知識
-              </h2>
-              <p className="text-sm leading-7 text-rose-50/80">
-                用結構、酸度、單寧、香氣與搭餐方式，快速建立葡萄品種的辨識力。
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <Link
+            href="/wines/wset"
+            className="group rounded-[1.85rem] border border-amber-400/25 bg-amber-500/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-amber-500/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          >
+            <div className="space-y-4">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-amber-200/80">
+                Business × WSET
               </p>
+              <div className="space-y-2">
+                <h2 className="font-serif text-3xl text-stone-100">
+                  商務實戰 × WSET 紅酒地圖
+                </h2>
+                <p className="text-sm leading-7 text-amber-50/80">
+                  飯局點酒情境、一句話術與 SAT 考點連動，並依你的品飲筆記自動累積進度。
+                </p>
+              </div>
+              <div className="inline-flex min-h-[44px] items-center gap-2 text-sm text-amber-100">
+                進入 WSET 紅酒地圖
+                <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
+              </div>
             </div>
-            <div className="inline-flex items-center gap-2 text-sm text-rose-100">
-              進入葡萄指南
-              <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
+          </Link>
+
+          <Link
+            href="/wines/grapes"
+            className="group rounded-[1.85rem] border border-rose-400/20 bg-rose-500/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-rose-500/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          >
+            <div className="space-y-4">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">
+                Explore Grapes
+              </p>
+              <div className="space-y-2">
+                <h2 className="font-serif text-3xl text-stone-100">
+                  各種葡萄的口感知識
+                </h2>
+                <p className="text-sm leading-7 text-rose-50/80">
+                  用結構、酸度、單寧、香氣與搭餐方式，快速建立葡萄品種的辨識力。
+                </p>
+              </div>
+              <div className="inline-flex min-h-[44px] items-center gap-2 text-sm text-rose-100">
+                進入葡萄指南
+                <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        </div>
       </section>
 
       {featuredWine ? (
@@ -112,7 +137,7 @@ export default async function WinesPage() {
 
               <Link
                 href={`/wines/${featuredWine.slug}`}
-                className="inline-flex items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 進入主打專題
                 <ArrowRight className="h-4 w-4" />

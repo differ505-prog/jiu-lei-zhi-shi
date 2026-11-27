@@ -16,6 +16,22 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["年輕時力量感強", "陳年後會轉向雪松、皮革與菸草"],
     summary:
       "如果你想找輪廓分明、架構鮮明、能撐住重口味肉類的紅酒，Cabernet Sauvignon 通常就是最經典的答案。",
+    wsetLevel: "L2",
+    climate: "溫帶海洋性至溫暖氣候（波爾多左岸 Médoc、加州 Napa Valley）",
+    classicRegions: [
+      "波爾多左岸 Médoc（Pauillac、Margaux、Haut-Médoc）",
+      "美國加州 Napa Valley",
+      "澳洲 Coonawarra / Margaret River",
+    ],
+    businessPitch:
+      "如果你要陪客戶吃一頓有分量的牛排，Cabernet Sauvignon 是最不會出錯的安全牌：骨架清楚、酒體厚，撐得住油脂重的紅肉。",
+    bestOccasions: [
+      "西餐牛排與紅肉應酬",
+      "正式商務宴席",
+      "高階客戶招待",
+    ],
+    examTip:
+      "WSET L2 重點：Cabernet Sauvignon 高單寧、高酸度，典型一級香氣為黑色水果（黑醋栗、黑櫻桃）與草本（青椒、薄荷）；橡木桶帶來雪松與香草（二級香氣），瓶陳發展出菸草、皮革與乾果（三級香氣）。",
   },
   {
     slug: "merlot",
@@ -32,6 +48,22 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["柔順好入口", "常是波爾多混釀中負責圓潤感的核心"],
     summary:
       "Merlot 的關鍵字是柔和、圓潤與熟果甜感，適合想喝紅酒但不想被單寧壓住的人。",
+    wsetLevel: "L1",
+    climate: "溫帶海洋性偏涼（波爾多右岸 Saint-Émilion、Pomerol）",
+    classicRegions: [
+      "波爾多右岸 Saint-Émilion",
+      "波爾多 Pomerol",
+      "美國加州 Napa Valley",
+    ],
+    businessPitch:
+      "如果客戶說「我怕澀」，Merlot 是最好用的轉場：入口圓潤、單寧柔和，卻仍然保有紅酒的完整結構。",
+    bestOccasions: [
+      "怕澀客戶安全牌",
+      "中菜桌菜與台式宴客",
+      "初學者推廣場合",
+    ],
+    examTip:
+      "WSET L1 重點：Merlot 在波爾多混釀中主要貢獻「圓潤度與果味」，單寧通常低於 Cabernet Sauvignon。",
   },
   {
     slug: "pinot-noir",
@@ -48,6 +80,22 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["冷涼產區更偏酸與礦感", "成熟產區會更有熟果與甜香料感"],
     summary:
       "Pinot Noir 不是靠厚重取勝，而是靠透明感、細節與香氣層次建立高級感。",
+    wsetLevel: "L2",
+    climate: "冷涼（勃艮第 Burgundy、美國俄勒岡 Willamette Valley）",
+    classicRegions: [
+      "勃艮第 Burgundy（Côte de Nuits）",
+      "俄勒岡 Willamette Valley",
+      "紐西蘭 Central Otago",
+    ],
+    businessPitch:
+      "要展現品味而不是展示力氣時，Pinot Noir 是最好用的選擇：香氣細緻、酒體輕盈，拿來配鴨胸或法式前菜都不會搶戲。",
+    bestOccasions: [
+      "展現內行品味與話題感",
+      "法式精緻料理",
+      "輕食商務午餐",
+    ],
+    examTip:
+      "WSET L2 重點：Pinot Noir 高酸、低單寧、細長香氣，紅果與土壤氣息是核心辨識點，橡木桶使用需克制以免壓過本身纖細雅緻的果香與質地。",
   },
   {
     slug: "syrah-shiraz",
@@ -64,6 +112,22 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["法國版本更冷冽辛香", "澳洲 Shiraz 更飽滿奔放"],
     summary:
       "Syrah / Shiraz 很適合喜歡濃烈香氣、辛香料與厚實酒體的人，存在感通常比 Merlot 更直接。",
+    wsetLevel: "L1",
+    climate: "溫暖乾燥（法國隆河 Northern Rhône、澳洲 Barossa Valley）",
+    classicRegions: [
+      "法國隆河 Northern Rhône（Côtes du Rhône）",
+      "澳洲 Barossa Valley",
+      "南非 Stellenbosch",
+    ],
+    businessPitch:
+      "桌上全是重口味肉類或香料菜時，Syrah / Shiraz 幾乎不會失手：黑胡椒與煙燻調能把烤肉的香氣再往上推一層。",
+    bestOccasions: [
+      "西餐牛排與紅肉應酬",
+      "燉菜與重口味桌菜",
+      "BBQ 聚會",
+    ],
+    examTip:
+      "WSET L1 重點：法國 Syrah 偏冷涼、辛香細緻（胡椒、紫羅蘭）；澳洲 Shiraz 因高酒精度與陳年需求，果味更甜美奔放、單寧更粗壯。",
   },
   {
     slug: "sangiovese",
@@ -80,6 +144,22 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["非常適合餐桌", "不是甜美果香型，而是偏結構與鹹鮮感"],
     summary:
       "Sangiovese 的魅力是酸度與餐搭能力，喝起來常比想像中更俐落、更有食慾感。",
+    wsetLevel: "L2",
+    climate: "溫暖地中海（托斯卡尼 Tuscany、北義 Emilia-Romagna）",
+    classicRegions: [
+      "托斯卡尼 Tuscany（Chianti、Brunello di Montalcino）",
+      "北義 Emilia-Romagna",
+      "義大利中部 Umbria 與 Toscana 周邊產區",
+    ],
+    businessPitch:
+      "番茄、肉醬、酸度明亮的菜色，就是 Sangiovese 的主場：它不會搶戲，反而能把菜餚的鮮味拉得更乾淨。",
+    bestOccasions: [
+      "中菜桌菜與台式宴客",
+      "義式餐點聚會",
+      "清爽型商務晚宴",
+    ],
+    examTip:
+      "WSET L2 重點：Sangiovese 高酸、中等單寧，典型香氣為酸櫻桃、番茄葉、乾燥香草，是義大利紅酒「酸度支撐餐搭」的教科書案例。",
   },
   {
     slug: "tempranillo",
@@ -96,6 +176,22 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["年輕版本偏紅果與鮮活酸度", "經橡木桶熟成後常出現香草、椰香與皮革調"],
     summary:
       "Tempranillo 很適合拿來理解西班牙紅酒的骨架：它不像 Pinot Noir 那麼輕，也不像 Cabernet 那麼硬，重點在成熟果味、香料與木桶平衡。",
+    wsetLevel: "L1",
+    climate: "溫暖偏乾燥高原（西班牙 Rioja、Ribera del Duero）",
+    classicRegions: [
+      "西班牙 Rioja（Rioja Alta、Alavesa）",
+      "Ribera del Duero",
+      "Catalunya / Navarra（混釀風格）",
+    ],
+    businessPitch:
+      "要點一道帶香料的西班牙料理、又不想讓酒太兇，Tempranillo 是甜蜜點：紅果成熟、香草與皮革調好懂好講。",
+    bestOccasions: [
+      "展現內行品味與話題感",
+      "中式桌菜與燉肉",
+      "西班牙 tapas 聚會",
+    ],
+    examTip:
+      "WSET L1 重點：Tempranillo 是西班牙最主要紅葡萄，Rioja 以「橡木桶熟成帶出香草、椰香與皮革調」為核心考點。",
   },
   {
     slug: "nebbiolo",
@@ -112,6 +208,63 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     styleNotes: ["年輕時不易親近", "成熟後有非常迷人的花香與土壤感"],
     summary:
       "Nebbiolo 是結構派紅酒的代表之一，若你喜歡高張力與陳年深度，它非常值得研究。",
+    wsetLevel: "L2",
+    climate: "冷涼霧氣（義大利 Piemonte、倫巴底 Lombardy）",
+    classicRegions: [
+      "義大利皮埃蒙特 Barolo DOCG",
+      "義大利皮埃蒙特 Barbaresco DOCG",
+      "義大利皮埃蒙特 Langhe Nebbiolo DOC",
+    ],
+    businessPitch:
+      "松露、燉牛肉、熟成起司這種需要深度的場合，用 Nebbiolo 點題最有說服力——但要記得它年輕時緊，別第一次就硬開。",
+    bestOccasions: [
+      "展現內行品味與話題感",
+      "頂級食材宴席",
+      "收藏與陳年主題晚宴",
+    ],
+    examTip:
+      "WSET L2 重點：Nebbiolo 高酸、高單寧但香氣細緻，需長期陳年發展三級香氣（玫瑰、焦油、皮革、乾草本），是「高單寧需要時間」的典型案例。",
+  },
+  {
+    slug: "grenache",
+    name: "Grenache / Garnacha",
+    aliases: ["格那希", "歌海娜", "Garnacha"],
+    category: "紅葡萄",
+    body: "Medium to Full",
+    acidity: "Medium",
+    tannin: "Medium-",
+    aromaticIntensity: "High",
+    signatureFlavors: ["紅莓果", "白胡椒", "紅石榴", "香料", "熟糖"],
+    texture:
+      "果味甜熟、酒體飽滿，單寧相對溫和，帶明顯白胡椒與紅果暖香，是典型的高酒精度暖風格紅葡萄。",
+    bestFor: [
+      "燉肉",
+      "烤羊排",
+      "香料料理",
+      "中東與地中海菜色",
+    ],
+    styleNotes: [
+      "暖產區（西班牙 Priorat）可達 15% 以上酒精度",
+      "南隆河 Châteauneuf-du-Pape 屬溫暖地中海氣候，常與 Syrah、Mourvèdre 混釀展現飽滿紅果與白胡椒",
+    ],
+    summary:
+      "Grenache 是全球種植最廣的紅葡萄之一。它的價值在於「甜熟果味 + 高酒精度 + 低單寧」的組合，在飯局上很容易被不懂酒的人接受，卻是 WSET L2 的必考品種。",
+    wsetLevel: "L2",
+    climate: "溫暖地中海偏熱（西班牙 Priorat、法國隆河 Châteauneuf-du-Pape）",
+    classicRegions: [
+      "西班牙 Priorat",
+      "法國隆河 Châteauneuf-du-Pape",
+      "西班牙 Campo de Borja",
+    ],
+    businessPitch:
+      "Grenache 是「看不懂酒標也會點」的選擇：甜熟紅果加白胡椒，單寧不咬口，配燉肉與香料菜最穩。",
+    bestOccasions: [
+      "中菜桌菜與台式宴客",
+      "怕澀客戶安全牌",
+      "香料料理與燉肉聚會",
+    ],
+    examTip:
+      "WSET L2 重點：Grenache 高酒精度、單寧中低，典型香氣為紅莓果與白胡椒；暖產區（如 Priorat）酒精度可達 15%，並常與 Syrah、Mourvèdre 混釀。",
   },
   {
     slug: "chardonnay",

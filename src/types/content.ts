@@ -22,6 +22,36 @@ export interface SpiritNote {
   content: string;
 }
 
+export type WsetScaleLevel = "Low" | "Medium-" | "Medium" | "Medium+" | "High";
+export type WsetBodyLevel = "Light" | "Medium-" | "Medium" | "Medium+" | "Full";
+export type WsetFinishLevel =
+  | "Short"
+  | "Medium-"
+  | "Medium"
+  | "Medium+"
+  | "Long";
+export type WsetCourseLevel = "L1" | "L2" | "L3";
+
+export interface WsetSatProfile {
+  acidity: WsetScaleLevel;
+  tannin: WsetScaleLevel;
+  alcohol: WsetScaleLevel;
+  body: WsetBodyLevel;
+  finish: WsetFinishLevel;
+  primary_aromas: string[];
+  secondary_aromas?: string[];
+  tertiary_aromas?: string[];
+  quality_level?: string;
+}
+
+export interface WineWsetMetadata {
+  level?: WsetCourseLevel;
+  region_id?: string;
+  winemaking_ids?: string[];
+  exam_keywords?: string[];
+  sat?: WsetSatProfile;
+}
+
 export interface WineNote {
   slug: string;
   title: string;
@@ -38,6 +68,9 @@ export interface WineNote {
   tags: string[];
   cover_image?: string;
   cover_image_alt?: string;
+  business_pitch?: string;
+  occasion?: string[];
+  wset?: WineWsetMetadata;
   content: string;
 }
 
@@ -70,6 +103,23 @@ export interface MixologyNote {
   content: string;
 }
 
+export interface BeerNote {
+  slug: string;
+  title: string;
+  style: string;
+  brewery: string;
+  country: string;
+  abv: string;
+  ibu: string;
+  serving_temp: string;
+  flavor_profile: string[];
+  pairing: string[];
+  my_rating: string;
+  tasting_date: string;
+  tags: string[];
+  content: string;
+}
+
 export interface GrapeVarietyProfile {
   slug: string;
   name: string;
@@ -84,13 +134,89 @@ export interface GrapeVarietyProfile {
   bestFor: string[];
   styleNotes: string[];
   summary: string;
+  wsetLevel?: "L1" | "L2";
+  climate?: string;
+  classicRegions?: string[];
+  businessPitch?: string;
+  bestOccasions?: string[];
+  examTip?: string;
 }
 
-export type ContentKind = "spirits" | "wines" | "sakes" | "mixology";
+export type ContentKind =
+  | "spirits"
+  | "wines"
+  | "sakes"
+  | "mixology"
+  | "beers";
+
+export interface BusinessScenarioCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  recommendedGrapes: string[];
+  menuKeywords: string[];
+  servingTemp: string;
+  decantingGuide: string;
+  tableScript: string;
+  avoidNote: string;
+}
+
+export interface WsetEtiquetteStep {
+  step: string;
+  title: string;
+  businessAction: string;
+  wsetReason: string;
+}
+
+export interface WsetRedRegionCard {
+  id: string;
+  name: string;
+  country: string;
+  climate: string;
+  keyGrapes: string[];
+  menuSignals: string[];
+  businessPitch: string;
+  bestOccasions: string[];
+  examCausality: string;
+  examKeywords: string[];
+  matchKeywords: string[];
+}
+
+export interface WsetWinemakingCard {
+  id: string;
+  title: string;
+  englishTerm: string;
+  businessTakeaway: string;
+  tableScript: string;
+  examMechanism: string;
+  aromaImpact: string[];
+  matchKeywords: string[];
+}
+
+export interface WsetFlashcard {
+  id: string;
+  category: "商場應對" | "品種與產區" | "釀造與 SAT";
+  prompt: string;
+  businessAnswer: string;
+  examKeypoint: string;
+}
+
+export interface WsetProgressItem {
+  id: string;
+  matchedWineSlugs: string[];
+}
+
+export interface WsetProgressSummary {
+  totalRedNotes: number;
+  unlockedGrapeSlugs: Record<string, string[]>;
+  unlockedRegionIds: Record<string, string[]>;
+  unlockedWinemakingIds: Record<string, string[]>;
+}
 
 export interface LatestNotesByCategory {
   spirits: SpiritNote[];
   wines: WineNote[];
   sakes: SakeNote[];
   mixology: MixologyNote[];
+  beers: BeerNote[];
 }

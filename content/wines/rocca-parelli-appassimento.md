@@ -13,6 +13,24 @@ tasting_date: "2026-07-03"
 tags: ["知識分享", "南義紅酒", "Appassimento", "高 CP 值", "日常酒款"]
 cover_image: "/wines/rocca-parelli-appassimento.webp"
 cover_image_alt: "Rocca Parelli Appassimento 酒瓶形象圖"
+business_pitch: "這支來自南義普利亞，採用類似 Amarone 的風乾葡萄法（Appassimento），果香集中、單寧圓潤帶微甜，配紅肉或醬燒中菜都非常討喜。"
+occasion:
+  ["怕澀客戶安全牌", "中菜滷燉桌菜", "高 CP 值日常聚餐"]
+wset:
+  level: "L2"
+  region_id: "rioja-and-southern-italy"
+  winemaking_ids: ["appassimento"]
+  exam_keywords: ["Appassimento", "Puglia", "Off-dry", "Full-bodied"]
+  sat:
+    acidity: "Medium"
+    tannin: "Medium"
+    alcohol: "High"
+    body: "Full"
+    finish: "Medium+"
+    primary_aromas: ["黑李", "黑櫻桃", "黑莓"]
+    secondary_aromas: ["黑巧克力", "香草莢", "肉桂", "丁香"]
+    tertiary_aromas: ["無花果乾", "葡萄乾"]
+    quality_level: "Amarone-style Appassimento / Off-dry"
 ---
 
 # 隱藏在南義豔陽下的高 CP 值日常酒：Rocca Parelli Appassimento

@@ -4,6 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 
 import type {
+  BeerNote,
   LatestNotesByCategory,
   MixologyNote,
   SakeNote,
@@ -101,6 +102,10 @@ export async function getAllMixology() {
   return getCollection<MixologyNote>("mixology");
 }
 
+export async function getAllBeers() {
+  return getCollection<BeerNote>("beers", "tasting_date");
+}
+
 export async function getSpiritBySlug(slug: string) {
   return getNoteBySlug<SpiritNote>("spirits", slug);
 }
@@ -117,14 +122,19 @@ export async function getMixologyBySlug(slug: string) {
   return getNoteBySlug<MixologyNote>("mixology", slug);
 }
 
+export async function getBeerBySlug(slug: string) {
+  return getNoteBySlug<BeerNote>("beers", slug);
+}
+
 export async function getLatestNotesByCategory(
   limit = 2,
 ): Promise<LatestNotesByCategory> {
-  const [spirits, wines, sakes, mixology] = await Promise.all([
+  const [spirits, wines, sakes, mixology, beers] = await Promise.all([
     getAllSpirits(),
     getAllWines(),
     getAllSakes(),
     getAllMixology(),
+    getAllBeers(),
   ]);
 
   return {
@@ -132,5 +142,6 @@ export async function getLatestNotesByCategory(
     wines: wines.slice(0, limit),
     sakes: sakes.slice(0, limit),
     mixology: mixology.slice(0, limit),
+    beers: beers.slice(0, limit),
   };
 }
