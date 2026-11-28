@@ -167,7 +167,28 @@ export default async function WsetRedWinePage() {
 
       <WsetFlashcardDeck cards={wsetRedFlashcards} />
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid gap-4 sm:grid-cols-3">
+        <Link
+          href="/wines/picker"
+          className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+        >
+          <div className="space-y-3">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">
+              Supermarket Shelf Picker
+            </p>
+            <h3 className="font-serif text-2xl text-stone-100">
+              3 步超市貨架選酒器
+            </h3>
+            <p className="text-sm leading-7 text-slate-300">
+              走進超市前先問三個問題，10 秒鎖定該看的酒標字樣與避雷清單。
+            </p>
+            <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-rose-100">
+              開始選酒
+              <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
+            </span>
+          </div>
+        </Link>
+
         <Link
           href="/wines/grapes"
           className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
@@ -182,7 +203,7 @@ export default async function WsetRedWinePage() {
             <p className="text-sm leading-7 text-slate-300">
               回到品種層級，查看各葡萄的酒體、酸度、單寧與香氣基準線。
             </p>
-            <span className="inline-flex items-center gap-2 text-sm text-rose-100">
+            <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-rose-100">
               前往葡萄指南
               <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
             </span>
@@ -203,7 +224,7 @@ export default async function WsetRedWinePage() {
             <p className="text-sm leading-7 text-slate-300">
               查看全部品飲筆記與選酒指南，並讓新的紅酒筆記繼續點亮這張地圖。
             </p>
-            <span className="inline-flex items-center gap-2 text-sm text-amber-100">
+            <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-amber-100">
               回到葡萄酒窖
               <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
             </span>

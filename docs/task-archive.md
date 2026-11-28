@@ -23,3 +23,27 @@
   - 完成 `/wines/wset` SEO `metadata`、4 格修煉進度儀表板（含核心紅葡萄解鎖統計）、零筆記引導橫幅，並於 `/wines` 建立雙入口知識卡片組。
 - [x] **Step 8：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**
   - 完成全套靜態檢查與安全推送至遠端分支。
+
+---
+
+# Task Archive：方案 1「3 步單手超市貨架選酒器（`/wines/picker`）」
+
+- **結案日期**：2026-11-28
+- **最終驗收輪次**：Round 2
+- **最終成熟度總分**：**9.5 / 10.0**（五維度：1.9 / 1.9 / 1.9 / 1.9 / 1.9，零上市紅線）
+- **靜態建置驗證**：`npx tsc --noEmit`、`npm run lint`、`npm run test -- --run`（29/29 通過）、`npm run build`（24/24 靜態頁生成）全數通過。
+
+## 已完成並驗收通過之任務紀錄
+
+- [x] **Step 1：定義貨架選酒器核心型別**（`src/types/content.ts`）
+  - 新增 `ShelfOccasionId`, `ShelfBudgetId`, `ShelfPalateId`, `ShelfOption`, `ShelfPickerProfile`, `ShelfWineMatch`, `ShelfBudgetRule`, `ShelfPickerResult`。
+- [x] **Step 2：建立台灣超市紅酒貨架決策資料集**（`src/data/shelf-picker.ts`）
+  - 建立 4 場景 × 3 預算通路 × 3 口感選項、3 檔避雷與 Vivino 門檻規則及 12 組 WSET 紅酒原型；Round 2 清除簡體字與語病、修正 Barolo 適用情境與老年份醒酒、移除低價酒標詞與寬鬆國家比對字。
+- [x] **Step 3：實作貨架選酒決策引擎與單元測試**（`src/lib/shelf-picker.ts`, `src/lib/shelf-picker.test.ts`）
+  - 實作 `resolveShelfRecommendation()` 預算優先穩定評分引擎與 14 條 Vitest 測試（含 36 組合窮舉、Chianti 不誤連南義筆記與怕澀安全牌絕不推 Barolo 回歸測試）。
+- [x] **Step 4：建立 3 步單手貨架選酒器互動元件**（`src/components/shelf-wine-picker.tsx`）
+  - 實作大字酒標關鍵字帶、首選／備案獨立複製回饋、非遮擋摘要列與 `#shelf-scan-result` 一鍵跳轉、3/4 欄對齊 `StepGroup`、避雷卡、Vivino 門檻與酒窖相近酒款連動。
+- [x] **Step 5：建立 `/wines/picker` 頁面並串接 `/wines` 與 `/wines/wset` 入口**（`src/app/wines/picker/page.tsx`, `src/app/wines/page.tsx`, `src/app/wines/wset/page.tsx`）
+  - 完成 `/wines/picker` SEO `metadata` 與完整三路線入口頁（`md:grid-cols-3` 全幅版面），打通 `/wines` ↔ `/wines/picker` ↔ `/wines/wset` ↔ `/wines/grapes`。
+- [x] **Step 6：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**
+  - 完成全套靜態檢查與安全推送至遠端分支。

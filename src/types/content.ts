@@ -220,3 +220,65 @@ export interface LatestNotesByCategory {
   mixology: MixologyNote[];
   beers: BeerNote[];
 }
+
+export type ShelfOccasionId =
+  | "steak-bbq"
+  | "chinese-banquet"
+  | "cheese-solo"
+  | "crowd-pleaser";
+
+export type ShelfBudgetId =
+  | "px-mart-daily"
+  | "hypermarket-dinner"
+  | "costco-business";
+
+export type ShelfPalateId =
+  | "soft-fruity"
+  | "bold-structured"
+  | "crisp-food-friendly";
+
+export interface ShelfOption<T extends string> {
+  id: T;
+  label: string;
+  subtitle: string;
+  badge: string;
+}
+
+export interface ShelfPickerProfile {
+  id: string;
+  occasions: ShelfOccasionId[];
+  budgets: ShelfBudgetId[];
+  palates: ShelfPalateId[];
+  grapeName: string;
+  grapeSlug?: string;
+  regionLabel: string;
+  country: string;
+  labelKeywords: string[];
+  whyItWorks: string;
+  tableScript: string;
+  servingTemp: string;
+  decantingTip: string;
+  wsetHook: string;
+  matchRegions: string[];
+  matchGrapes: string[];
+}
+
+export interface ShelfWineMatch extends ShelfPickerProfile {
+  rank: "首選" | "備案";
+}
+
+export interface ShelfBudgetRule {
+  budgetId: ShelfBudgetId;
+  channelHint: string;
+  priceRange: string;
+  vivinoThreshold: string;
+  avoidList: string[];
+  shelfTip: string;
+}
+
+export interface ShelfPickerResult {
+  primary: ShelfWineMatch;
+  backup: ShelfWineMatch;
+  budgetRule: ShelfBudgetRule;
+  matchedNoteSlugs: string[];
+}

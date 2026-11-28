@@ -37,16 +37,39 @@ export default async function WinesPage() {
         tone="wine"
       />
 
-      <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="space-y-5">
         <div className="rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl">
           <SectionHeading
             eyebrow="Wine Knowledge"
-            title="兩條路線，一個酒窖"
-            description="想快速上手點酒與飯局話術，走商務實戰地圖；想從品種結構打底，回到葡萄口感圖鑑。兩條路線共用同一份品飲筆記與進度。"
+            title="三條路線，一個酒窖"
+            description="還在超市貨架前猶豫不決？用 3 步選酒器 10 秒鎖定不踩雷的酒款與酒標關鍵字；想快速上手點酒與飯局話術，走商務實戰地圖；想從品種結構打底，回到葡萄口感圖鑑。三條路線共用同一份品飲筆記與進度。"
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="grid gap-4 md:grid-cols-3">
+          <Link
+            href="/wines/picker"
+            className="group rounded-[1.85rem] border border-rose-400/25 bg-rose-500/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-rose-500/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          >
+            <div className="space-y-4">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">
+                Supermarket Shelf Picker
+              </p>
+              <div className="space-y-2">
+                <h2 className="font-serif text-2xl text-stone-100">
+                  3 步超市貨架選酒器
+                </h2>
+                <p className="text-sm leading-7 text-rose-50/80">
+                  依餐點、預算與口感三題，10 秒鎖定該看的酒標字樣與避雷清單。
+                </p>
+              </div>
+              <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-rose-100">
+                開始選酒
+                <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+
           <Link
             href="/wines/wset"
             className="group rounded-[1.85rem] border border-amber-400/25 bg-amber-500/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-amber-500/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
@@ -56,17 +79,17 @@ export default async function WinesPage() {
                 Business × WSET
               </p>
               <div className="space-y-2">
-                <h2 className="font-serif text-3xl text-stone-100">
+                <h2 className="font-serif text-2xl text-stone-100">
                   商務實戰 × WSET 紅酒地圖
                 </h2>
                 <p className="text-sm leading-7 text-amber-50/80">
                   飯局點酒情境、一句話術與 SAT 考點連動，並依你的品飲筆記自動累積進度。
                 </p>
               </div>
-              <div className="inline-flex min-h-[44px] items-center gap-2 text-sm text-amber-100">
+              <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-amber-100">
                 進入 WSET 紅酒地圖
                 <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
-              </div>
+              </span>
             </div>
           </Link>
 
@@ -79,17 +102,17 @@ export default async function WinesPage() {
                 Explore Grapes
               </p>
               <div className="space-y-2">
-                <h2 className="font-serif text-3xl text-stone-100">
+                <h2 className="font-serif text-2xl text-stone-100">
                   各種葡萄的口感知識
                 </h2>
                 <p className="text-sm leading-7 text-rose-50/80">
                   用結構、酸度、單寧、香氣與搭餐方式，快速建立葡萄品種的辨識力。
                 </p>
               </div>
-              <div className="inline-flex min-h-[44px] items-center gap-2 text-sm text-rose-100">
+              <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-rose-100">
                 進入葡萄指南
                 <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
-              </div>
+              </span>
             </div>
           </Link>
         </div>
