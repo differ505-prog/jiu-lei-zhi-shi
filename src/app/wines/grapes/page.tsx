@@ -28,7 +28,7 @@ export default function WineGrapesPage() {
       />
 
       <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl">
+        <div className="rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
           <SectionHeading
             eyebrow="閱讀方式"
             title="先抓結構，再記香氣"
@@ -36,21 +36,21 @@ export default function WineGrapesPage() {
           />
         </div>
 
-        <div className="rounded-[1.85rem] border border-white/10 bg-black/20 p-6 backdrop-blur-xl">
+        <div className="rounded-xl border border-stone-200/10 bg-[#181b21] p-6">
           <div className="space-y-4">
             <p className="text-[11px] uppercase tracking-[0.32em] text-slate-500">
               快速提示
             </p>
             <div className="space-y-3">
               {readingNotes.map((item) => (
-                <div key={item} className="rounded-2xl border border-white/8 bg-white/4 p-4">
+                <div key={item} className="rounded-2xl border border-stone-200/10 bg-[#181b21] p-4">
                   <p className="text-sm leading-7 text-slate-300">{item}</p>
                 </div>
               ))}
             </div>
             <Link
               href="/wines"
-              className="inline-flex items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15"
+              className="inline-flex items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2 text-sm text-rose-100 transition duration-200 hover:bg-rose-500/15"
             >
               回到葡萄酒窖
               <ArrowRight className="h-4 w-4" />

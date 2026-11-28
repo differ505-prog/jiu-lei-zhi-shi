@@ -31,12 +31,12 @@ const toneMap = {
   mixology: "slate" as const,
 };
 
-const cardGlowMap = {
-  spirits: "from-amber-500/18 via-amber-300/6 to-transparent",
-  wines: "from-rose-500/18 via-fuchsia-300/6 to-transparent",
-  sakes: "from-stone-200/16 via-white/8 to-transparent",
-  mixology: "from-sky-400/16 via-slate-200/6 to-transparent",
-};
+const accentBarMap = {
+  spirits: "bg-amber-300/60",
+  wines: "bg-rose-400/60",
+  sakes: "bg-stone-300/50",
+  mixology: "bg-slate-300/50",
+} as const;
 
 interface CardConfig {
   href: string;
@@ -70,16 +70,13 @@ export function DrinkCard(props: DrinkCardProps) {
   return (
     <Link
       href={config.href}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/6 p-5 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_26px_100px_rgba(0,0,0,0.42)]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-stone-200/10 bg-[#13151a] transition duration-150 hover:border-stone-200/28 hover:bg-[#171a21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
     >
-      <div
-        className={`absolute inset-0 bg-gradient-to-br ${cardGlowMap[props.kind]} opacity-80 transition duration-300 group-hover:opacity-100`}
-      />
-      <div className="absolute inset-y-0 right-0 w-px bg-white/8" />
-      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <div className="relative space-y-5">
+      <div className={`h-0.5 w-full ${accentBarMap[props.kind]}`} />
+
+      <div className="flex flex-1 flex-col space-y-4 p-5">
         {config.media ? (
-          <div className="relative overflow-hidden rounded-[1.45rem] border border-white/10 bg-black/25 shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
+          <div className="overflow-hidden rounded-lg border border-stone-200/10 bg-[#181b21]">
             {config.media.kind === "image" ? (
               <div className="relative aspect-[4/5]">
                 <Image
@@ -87,34 +84,29 @@ export function DrinkCard(props: DrinkCardProps) {
                   alt={config.media.alt}
                   fill
                   sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 100vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.04] group-hover:saturate-125"
+                  className="object-cover transition duration-500 group-hover:saturate-125"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
-                <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/15 to-transparent opacity-70" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d10] via-[#0c0d10]/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="text-[11px] uppercase tracking-[0.28em] text-rose-100/75">
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-stone-400 uppercase">
                     {config.media.eyebrow}
                   </p>
-                  <p className="mt-2 font-serif text-2xl text-stone-50">
+                  <p className="mt-1.5 font-serif text-xl leading-snug text-stone-50">
                     {config.media.title}
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="relative overflow-hidden px-5 py-6">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,113,133,0.2),transparent_42%),linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.01))]" />
-                <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:34px_34px]" />
-                <div className="relative space-y-3">
-                  <p className="text-[11px] uppercase tracking-[0.28em] text-rose-100/70">
-                    {config.media.eyebrow}
-                  </p>
-                  <p className="max-w-[16rem] font-serif text-2xl text-stone-100">
-                    {config.media.title}
-                  </p>
-                  <p className="max-w-[18rem] text-sm leading-7 text-slate-300">
-                    {config.media.description}
-                  </p>
-                </div>
+              <div className="space-y-3 px-5 py-6">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-stone-400 uppercase">
+                  {config.media.eyebrow}
+                </p>
+                <p className="font-serif text-xl leading-snug text-stone-100">
+                  {config.media.title}
+                </p>
+                <p className="text-sm leading-7 text-slate-300">
+                  {config.media.description}
+                </p>
               </div>
             )}
           </div>
@@ -122,7 +114,7 @@ export function DrinkCard(props: DrinkCardProps) {
 
         <div className="flex items-start justify-between gap-4">
           <Tag tone={toneMap[props.kind]}>{config.eyebrow}</Tag>
-          <ArrowUpRight className="h-4 w-4 text-slate-500 transition duration-200 group-hover:text-amber-200" />
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-stone-600 transition duration-150 group-hover:text-amber-200" />
         </div>
 
         <div className="space-y-2">
@@ -132,18 +124,23 @@ export function DrinkCard(props: DrinkCardProps) {
           <p className="text-sm leading-7 text-slate-300">{config.subline}</p>
         </div>
 
-        <div className="grid gap-3 rounded-[1.4rem] border border-white/8 bg-black/20 p-4 sm:grid-cols-2">
+        <dl className="grid gap-px overflow-hidden rounded-lg border border-stone-200/10 bg-stone-200/10 sm:grid-cols-2">
           {config.meta.map((item) => (
-            <div key={`${item.label}-${item.value}`} className="space-y-1">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
+            <div
+              key={`${item.label}-${item.value}`}
+              className="bg-[#13151a] px-4 py-3"
+            >
+              <dt className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
                 {item.label}
-              </p>
-              <p className="text-sm text-stone-100">{item.value}</p>
+              </dt>
+              <dd className="mt-1 font-mono tabular-nums text-sm text-stone-100">
+                {item.value}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {config.tags.map((item) => (
             <Tag key={item} tone={toneMap[props.kind]}>
               {item}

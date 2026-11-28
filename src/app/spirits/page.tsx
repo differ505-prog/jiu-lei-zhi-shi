@@ -22,7 +22,7 @@ export default async function SpiritsPage() {
 
       {featuredSpirit ? (
         <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="rounded-[2rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl sm:p-8">
+          <div className="rounded-xl border border-stone-200/10 bg-[#13151a] p-6 sm:p-8">
             <div className="space-y-4">
               <p className="text-[11px] uppercase tracking-[0.32em] text-amber-300/80">
                 Featured Archive
@@ -37,7 +37,7 @@ export default async function SpiritsPage() {
               </div>
               <Link
                 href={`/spirits/${featuredSpirit.slug}`}
-                className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-500/10 px-4 py-2 text-sm text-amber-100 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-500/16"
+                className="inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-400/8 px-4 py-2 text-sm text-amber-100 transition duration-200 hover:bg-amber-500/16"
               >
                 進入主打筆記
                 <ArrowRight className="h-4 w-4" />
@@ -46,7 +46,7 @@ export default async function SpiritsPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="rounded-[1.75rem] border border-white/10 bg-black/20 p-5">
+            <div className="rounded-xl border border-stone-200/10 bg-[#111318] p-5">
               <p className="text-[11px] uppercase tracking-[0.3em] text-slate-500">
                 Barrel Focus
               </p>
@@ -55,7 +55,7 @@ export default async function SpiritsPage() {
                 把木質、煙燻、熟果與餘韻印象，從單純 tasting notes 升級成閱讀索引。
               </p>
             </div>
-            <div className="rounded-[1.75rem] border border-white/10 bg-black/20 p-5">
+            <div className="rounded-xl border border-stone-200/10 bg-[#111318] p-5">
               <p className="text-[11px] uppercase tracking-[0.3em] text-slate-500">
                 Night Library
               </p>

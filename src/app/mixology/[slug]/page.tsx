@@ -34,7 +34,7 @@ export default async function MixologyDetailPage({
 
   return (
     <div className="space-y-8 pb-10">
-      <section className="space-y-5 rounded-[2rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl sm:p-8">
+      <section className="space-y-5 rounded-xl border border-stone-200/10 bg-[#13151a] p-6 sm:p-8">
         <Tag tone="slate">{note.category}</Tag>
         <div className="space-y-3">
           <h1 className="font-serif text-4xl text-stone-100 sm:text-5xl">

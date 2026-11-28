@@ -10,12 +10,12 @@ export function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <div className="space-y-4">
-      <p className="text-[11px] uppercase tracking-[0.35em] text-amber-300/80">
+    <div className="space-y-4 border-b border-stone-200/10 pb-5">
+      <p className="font-mono text-[11px] tracking-[0.22em] text-stone-400">
         {eyebrow}
       </p>
       <div className="space-y-3">
-        <h2 className="font-serif text-3xl tracking-[0.02em] text-stone-50 sm:text-4xl">
+        <h2 className="font-serif text-3xl tracking-[-0.01em] text-stone-100 sm:text-4xl">
           {title}
         </h2>
         <p className="max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">

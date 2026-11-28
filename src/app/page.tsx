@@ -7,43 +7,25 @@ import { HomeHero } from "@/components/home-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { getLatestNotesByCategory } from "@/lib/mdx";
 
-const quickLinks = [
-  {
-    href: "/spirits",
-    title: "烈酒圖鑑",
-    description: "探索桶型、產區與風味曲線。",
-  },
-  {
-    href: "/wines",
-    title: "葡萄酒窖",
-    description: "從年份到葡萄品種，建立你的酒窖語言。",
-  },
-  {
-    href: "/sakes",
-    title: "清酒紀行",
-    description: "用篩選器整理酒造、精米步合與風格差異。",
-  },
-  {
-    href: "/mixology",
-    title: "調酒實驗室",
-    description: "把手法、器材與配方邏輯系統化。",
-  },
-] as const;
-
 const editorialHighlights = [
   {
-    href: "/wines/grapes",
-    eyebrow: "Wine Guide",
-    title: "葡萄品種口感指南",
-    description: "用結構、酸度、單寧與香氣，建立真正喝得出來的葡萄辨識力。",
+    number: "01",
+    href: "/wines/picker",
+    eyebrow: "Wine Tool",
+    title: "3 步超市貨架選酒器",
+    description:
+      "依餐點、預算與口感三題，10 秒鎖定不踩雷的酒款與酒標關鍵字。",
   },
   {
-    href: "/mixology/modern-highball-heavy-guide",
-    eyebrow: "Mixology",
-    title: "重磅 Highball 實戰指南",
-    description: "把比例、溫度、氣泡與節奏拆成能複製的 SOP。",
+    number: "02",
+    href: "/wines/wset",
+    eyebrow: "Business × WSET",
+    title: "商務實戰 × WSET 紅酒地圖",
+    description:
+      "飯局點酒情境、侍酒禮儀與 SAT 考點，依品飲筆記自動累積進度。",
   },
   {
+    number: "03",
     href: "/wines/rocca-parelli-appassimento",
     eyebrow: "Wine Story",
     title: "南義 Appassimento 酒款解析",
@@ -58,53 +40,39 @@ export default async function Home() {
     <div className="space-y-16 pb-12">
       <HomeHero />
 
-      <section className="grid gap-4 lg:grid-cols-4">
-        {quickLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="rounded-[1.75rem] border border-white/10 bg-white/5 p-5 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-white/20 hover:bg-white/8"
-          >
-            <div className="space-y-3">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-slate-500">
-                入口
-              </p>
-              <h2 className="font-serif text-2xl text-stone-100">{link.title}</h2>
-              <p className="text-sm leading-7 text-slate-400">{link.description}</p>
-            </div>
-          </Link>
-        ))}
-      </section>
+      <section className="space-y-6">
+        <SectionHeading
+          eyebrow="Editorial Selection"
+          title="實戰精選索引"
+          description="三條最常被使用的動線：從超市選酒、到商務餐桌、再到單一瓶酒的完整解析。"
+        />
 
-      <section className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[2rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl sm:p-8">
-          <SectionHeading
-            eyebrow="Editorial Selection"
-            title="本週精選知識動線"
-            description="把單篇酒款、葡萄品種與調酒工具知識串起來，讓首頁不只是分類入口，而像一本有策展觀點的夜讀型雜誌。"
-          />
-        </div>
-
-        <div className="grid gap-4">
+        <ul className="divide-y divide-stone-200/10 border-y border-stone-200/10">
           {editorialHighlights.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group rounded-[1.75rem] border border-white/10 bg-black/20 p-5 transition duration-200 hover:-translate-y-1 hover:border-white/20 hover:bg-white/8"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-2">
-                  <p className="text-[11px] uppercase tracking-[0.32em] text-amber-300/80">
+            <li key={item.number}>
+              <Link
+                href={item.href}
+                className="group flex min-h-[44px] items-start gap-4 py-5 transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
+                <span className="mt-1 font-mono text-[11px] tabular-nums tracking-[0.14em] text-stone-600">
+                  {item.number}
+                </span>
+                <span className="min-w-0 flex-1 space-y-1.5">
+                  <span className="block font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
                     {item.eyebrow}
-                  </p>
-                  <h2 className="font-serif text-2xl text-stone-100">{item.title}</h2>
-                  <p className="text-sm leading-7 text-slate-400">{item.description}</p>
-                </div>
-                <ArrowRight className="mt-1 h-5 w-5 text-slate-500 transition duration-200 group-hover:translate-x-1 group-hover:text-amber-200" />
-              </div>
-            </Link>
+                  </span>
+                  <span className="block font-serif text-xl leading-snug text-stone-100 transition duration-150 group-hover:text-amber-100">
+                    {item.title}
+                  </span>
+                  <span className="block text-sm leading-7 text-stone-500">
+                    {item.description}
+                  </span>
+                </span>
+                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-stone-700 transition duration-150 group-hover:text-amber-200" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="space-y-8">
@@ -116,10 +84,14 @@ export default async function Home() {
 
         <div className="space-y-12">
           <div className="space-y-5">
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex items-end justify-between gap-4 border-b border-stone-200/10 pb-3">
               <h3 className="font-serif text-2xl text-stone-100">烈酒圖鑑</h3>
-              <Link href="/spirits" className="text-sm text-amber-200 hover:text-amber-100">
+              <Link
+                href="/spirits"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-amber-200 transition duration-150 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
                 查看全部
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
@@ -130,10 +102,14 @@ export default async function Home() {
           </div>
 
           <div className="space-y-5">
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex items-end justify-between gap-4 border-b border-stone-200/10 pb-3">
               <h3 className="font-serif text-2xl text-stone-100">葡萄酒窖</h3>
-              <Link href="/wines" className="text-sm text-amber-200 hover:text-amber-100">
+              <Link
+                href="/wines"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-amber-200 transition duration-150 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
                 查看全部
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
@@ -144,10 +120,14 @@ export default async function Home() {
           </div>
 
           <div className="space-y-5">
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex items-end justify-between gap-4 border-b border-stone-200/10 pb-3">
               <h3 className="font-serif text-2xl text-stone-100">清酒紀行</h3>
-              <Link href="/sakes" className="text-sm text-amber-200 hover:text-amber-100">
+              <Link
+                href="/sakes"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-amber-200 transition duration-150 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
                 查看全部
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
@@ -158,10 +138,14 @@ export default async function Home() {
           </div>
 
           <div className="space-y-5">
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex items-end justify-between gap-4 border-b border-stone-200/10 pb-3">
               <h3 className="font-serif text-2xl text-stone-100">調酒實驗室</h3>
-              <Link href="/mixology" className="text-sm text-amber-200 hover:text-amber-100">
+              <Link
+                href="/mixology"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-amber-200 transition duration-150 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
                 查看全部
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="grid gap-5 md:grid-cols-2">

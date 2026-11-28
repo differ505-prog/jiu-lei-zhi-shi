@@ -48,7 +48,7 @@ export default async function WinePickerPage() {
       <section className="grid gap-4 md:grid-cols-2">
         <Link
           href="/wines/wset"
-          className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-amber-400/20 hover:bg-amber-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          className="group rounded-xl border border-stone-200/10 bg-[#13151a] p-6 transition duration-200 hover:border-amber-400/20 hover:bg-amber-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           <div className="space-y-3">
             <p className="text-[11px] uppercase tracking-[0.3em] text-amber-200/80">
@@ -69,7 +69,7 @@ export default async function WinePickerPage() {
 
         <Link
           href="/wines/grapes"
-          className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          className="group rounded-xl border border-stone-200/10 bg-[#13151a] p-6 transition duration-200 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           <div className="space-y-3">
             <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">

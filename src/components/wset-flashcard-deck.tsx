@@ -155,7 +155,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
           aria-label="翻卡區"
           tabIndex={0}
         >
-          <article className="space-y-5 rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl sm:p-8">
+          <article className="space-y-5 rounded-xl border border-stone-200/10 bg-[#13151a] p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
               <Tag tone="amber">{activeCard.category}</Tag>
               {mastered.includes(activeCard.id) ? (
@@ -177,7 +177,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
                     {activeCard.businessAnswer}
                   </p>
                 </div>
-                <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-5">
+                <div className="space-y-2 rounded-2xl border border-stone-200/10 bg-[#181b21] p-5">
                   <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
                     WSET 考點關鍵
                   </p>
@@ -190,7 +190,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-5 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-5 py-2.5 text-sm text-rose-100 transition duration-200 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 <Eye className="h-4 w-4" />
                 翻看解析
@@ -203,7 +203,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
               <button
                 type="button"
                 onClick={() => goTo(-1)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/6 px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#13151a] px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 <ArrowLeft className="h-4 w-4" />
                 上一題
@@ -211,7 +211,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
               <button
                 type="button"
                 onClick={() => goTo(1)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/6 px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#13151a] px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 下一題
                 <ArrowRight className="h-4 w-4" />
@@ -222,7 +222,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
               <button
                 type="button"
                 onClick={() => setRevealed(false)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/6 px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#13151a] px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 <RotateCcw className="h-4 w-4" />
                 重新收合
@@ -231,7 +231,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
                 type="button"
                 onClick={handleMastered}
                 aria-pressed={isMastered}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition duration-200 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${
                   isMastered
                     ? "border-amber-400/40 bg-amber-500/20 text-amber-100"
                     : "border-amber-400/25 bg-amber-500/12 text-amber-200 hover:bg-amber-500/18"
@@ -248,7 +248,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
           </p>
         </div>
       ) : (
-        <div className="space-y-4 rounded-[1.85rem] border border-dashed border-white/15 bg-white/4 p-8 text-center">
+        <div className="space-y-4 rounded-xl border border-dashed border-stone-200/20 bg-[#181b21] p-8 text-center">
           <p className="font-serif text-2xl text-stone-100">
             這個分類目前沒有卡片
           </p>
@@ -258,7 +258,7 @@ export function WsetFlashcardDeck({ cards }: { cards: WsetFlashcard[] }) {
           <button
             type="button"
             onClick={() => handleCategoryChange("全部")}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-5 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-5 py-2.5 text-sm text-rose-100 transition duration-200 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
             查看全部題庫
           </button>

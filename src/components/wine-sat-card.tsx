@@ -45,8 +45,7 @@ export function WineSatCard({ note }: WineSatCardProps) {
       }`}
     >
       {hasBusinessPanel ? (
-        <div className="relative overflow-hidden rounded-[1.85rem] border border-amber-400/20 bg-amber-500/8 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl">
-          <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-amber-500/12 blur-3xl" />
+        <div className="relative overflow-hidden rounded-xl border border-amber-300/18 bg-[#13151a] p-6">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-200/30 to-transparent" />
 
           <div className="relative space-y-5">
@@ -81,7 +80,7 @@ export function WineSatCard({ note }: WineSatCardProps) {
             ) : null}
 
             {wset?.exam_keywords?.length ? (
-              <div className="space-y-3 rounded-2xl border border-white/8 bg-black/20 p-4">
+              <div className="space-y-3 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
                 <p className="text-[11px] uppercase tracking-[0.28em] text-slate-500">
                   考點關鍵字
                 </p>
@@ -99,7 +98,7 @@ export function WineSatCard({ note }: WineSatCardProps) {
       ) : null}
 
       {hasSatPanel && sat ? (
-        <div className="rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl">
+        <div className="rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
           <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-2">
               <Tag tone="wine">WSET SAT 結構量尺</Tag>
@@ -119,7 +118,9 @@ export function WineSatCard({ note }: WineSatCardProps) {
                       <p className="text-[11px] uppercase tracking-[0.25em] text-slate-400">
                         {dimension.label}
                       </p>
-                      <p className="text-xs text-stone-100">{level}</p>
+                      <p className="font-mono tabular-nums text-xs text-stone-100">
+                        {level}
+                      </p>
                     </div>
                     <SatScale index={index} />
                   </div>
@@ -147,7 +148,7 @@ export function WineSatCard({ note }: WineSatCardProps) {
 
             <Link
               href="/wines/wset"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-5 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-5 py-2.5 text-sm text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
             >
               <Award className="h-4 w-4" />
               前往 WSET 紅酒修煉地圖
@@ -170,10 +171,8 @@ function SatScale({ index }: { index: number }) {
       {[1, 2, 3, 4, 5].map((step) => (
         <span
           key={step}
-          className={`h-2 flex-1 rounded-full transition duration-200 ${
-            step <= index
-              ? "bg-rose-400/70 shadow-[0_0_12px_rgba(251,113,133,0.35)]"
-              : "bg-white/10"
+          className={`h-2 flex-1 rounded-sm transition duration-150 ${
+            step <= index ? "bg-rose-300/70" : "bg-stone-200/12"
           }`}
         />
       ))}
@@ -195,7 +194,7 @@ function AromaGroup({
   }
 
   return (
-    <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+    <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
       <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
         {label}
       </p>

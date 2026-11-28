@@ -16,6 +16,7 @@ import {
   Timer,
   Wine,
 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Tag } from "@/components/tag";
 import {
@@ -87,12 +88,15 @@ export function ShelfWinePicker({
         typeof navigator.clipboard.writeText !== "function"
       ) {
         setCopyFeedback({ id, status: "unsupported" });
+        toast.error("目前環境無法自動複製，請長按文字複製");
         return;
       }
       await navigator.clipboard.writeText(script);
       setCopyFeedback({ id, status: "copied" });
+      toast.success("已複製餐桌話術，可直接貼上或使用");
     } catch {
       setCopyFeedback({ id, status: "unsupported" });
+      toast.error("目前環境無法自動複製，請長按文字複製");
     }
   };
 
@@ -113,7 +117,7 @@ export function ShelfWinePicker({
       {/* 頂部 3 步摘要卡
           刻意不使用 sticky：全域 SiteHeader 為 sticky top-0 z-40，
           摘要列若再疊 sticky top-4 z-20 會被遮住，且在手機版吃掉過多垂直空間。 */}
-      <div className="flex flex-wrap items-center gap-2 rounded-[1.4rem] border border-white/10 bg-white/6 p-3 backdrop-blur-xl">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-stone-200/10 bg-[#13151a] p-3">
         <span className="text-[11px] uppercase tracking-[0.3em] text-slate-500">
           你的選擇
         </span>
@@ -126,7 +130,7 @@ export function ShelfWinePicker({
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <a
             href="#shelf-scan-result"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2.5 text-xs text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
             <ArrowDown className="h-3.5 w-3.5" />
             跳看掃描結果
@@ -134,7 +138,7 @@ export function ShelfWinePicker({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-black/20 px-4 py-2.5 text-xs text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#181b21] px-4 py-2.5 text-xs text-slate-300 transition duration-150 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             重設為全聯日常
@@ -194,7 +198,7 @@ export function ShelfWinePicker({
       {/* 貨架掃描卡 */}
       <section
         id="shelf-scan-result"
-        className="scroll-mt-28 space-y-6 rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl"
+        className="scroll-mt-28 space-y-6 rounded-xl border border-stone-200/10 bg-[#13151a] p-6"
       >
         <div className="flex flex-wrap items-center gap-2">
           <Tag tone="wine">
@@ -214,7 +218,7 @@ export function ShelfWinePicker({
             {result.primary.labelKeywords.map((keyword) => (
               <span
                 key={keyword}
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-rose-400/30 bg-rose-500/12 px-3 py-2 font-serif text-base text-rose-50 shadow-[0_0_24px_rgba(251,113,133,0.14)] sm:text-lg"
+                className="inline-flex min-h-[44px] items-center rounded-sm border border-rose-300/30 bg-rose-400/12 px-3 py-2 font-mono text-base tabular-nums text-rose-50 sm:text-lg"
               >
                 {keyword}
               </span>
@@ -246,7 +250,7 @@ export function ShelfWinePicker({
 
         {/* 預算避雷警報 + Vivino 驗明正身卡 */}
         <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="space-y-3 rounded-[1.4rem] border border-rose-400/25 bg-rose-500/8 p-5">
+          <div className="space-y-3 rounded-lg border border-rose-300/20 bg-rose-400/6 p-5">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-rose-200/80">
               <ShieldAlert className="h-3.5 w-3.5" />
               這個預算帶的避雷清單
@@ -264,12 +268,12 @@ export function ShelfWinePicker({
             </ul>
           </div>
 
-          <div className="space-y-4 rounded-[1.4rem] border border-white/8 bg-black/20 p-5">
+          <div className="space-y-4 rounded-lg border border-stone-200/10 bg-[#181b21] p-5">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-slate-500">
               <Sparkles className="h-3.5 w-3.5" />
               Vivino 驗明正身門檻
             </p>
-            <p className="font-serif text-2xl text-stone-100">
+            <p className="font-mono tabular-nums text-xl text-stone-100">
               {result.budgetRule.vivinoThreshold}
             </p>
             <p className="text-sm leading-7 text-slate-300">
@@ -277,7 +281,7 @@ export function ShelfWinePicker({
             </p>
             <Link
               href="/wines/vivino-selection-golden-thresholds"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2.5 text-sm text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
             >
               查看 Vivino 選酒門檻
               <ArrowRight className="h-4 w-4" />
@@ -297,7 +301,7 @@ export function ShelfWinePicker({
                 <Link
                   key={slug}
                   href={`/wines/${slug}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-100 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-100 transition duration-150 hover:bg-amber-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
                 >
                   <Wine className="h-4 w-4" />
                   {wineTitlesBySlug[slug] ?? slug}
@@ -306,14 +310,14 @@ export function ShelfWinePicker({
               ))}
             </div>
           ) : (
-            <div className="space-y-3 rounded-[1.4rem] border border-dashed border-white/15 bg-white/4 p-5">
+            <div className="space-y-3 rounded-lg border border-dashed border-stone-200/20 bg-[#181b21] p-5">
               <p className="text-sm leading-7 text-slate-400">
                 你的酒窖還沒有符合這個組合的紅酒筆記。
                 逛一趟葡萄酒窖、或新增一篇紅酒品飲紀錄，下次就能在這裡直接對照。
               </p>
               <Link
                 href="/wines"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2.5 text-sm text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 前往葡萄酒窖
                 <ArrowRight className="h-4 w-4" />
@@ -328,8 +332,8 @@ export function ShelfWinePicker({
 
 function SummaryPill({ step, value }: { step: string; value: string }) {
   return (
-    <span className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-xs">
-      <span className="text-slate-500">{step}</span>
+    <span className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#13151a] px-3 py-1.5 text-xs">
+      <span className="font-mono text-slate-500">{step}</span>
       <span className="text-stone-100">{value}</span>
     </span>
   );
@@ -352,11 +356,11 @@ function StepGroup({
     <section
       role="group"
       aria-label={`步驟 ${step}：${title}`}
-      className="space-y-4 rounded-[1.85rem] border border-white/10 bg-white/6 p-5 backdrop-blur-xl"
+      className="space-y-4 rounded-xl border border-stone-200/10 bg-[#13151a] p-5"
     >
       <div className="space-y-1.5">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-rose-400/30 bg-rose-500/12 font-serif text-sm text-rose-100">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-rose-300/25 bg-rose-400/8 font-mono text-sm tabular-nums text-rose-100">
             {step}
           </span>
           <h3 className="font-serif text-xl text-stone-100">{title}</h3>
@@ -389,10 +393,10 @@ function OptionButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex min-h-[48px] flex-col items-start justify-center gap-1 rounded-[1.1rem] border px-4 py-3 text-left transition duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${
+      className={`flex min-h-[48px] flex-col items-start justify-center gap-1 rounded-[1.1rem] border px-4 py-3 text-left transition duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${
         active
-          ? "border-rose-400/45 bg-rose-500/15 shadow-[0_10px_36px_rgba(0,0,0,0.28)]"
-          : "border-white/10 bg-black/20 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/8"
+          ? "border-rose-300/50 bg-rose-400/15"
+          : "border-white/10 bg-black/20 hover:border-white/20 hover:bg-white/8"
       }`}
     >
       <span className="flex w-full items-center justify-between gap-2">
@@ -427,7 +431,7 @@ function MatchCard({
 
   return (
     <article
-      className={`space-y-4 rounded-[1.4rem] border p-5 ${
+      className={`space-y-4 rounded-lg border p-5 ${
         isPrimary
           ? "border-rose-400/25 bg-rose-500/8"
           : "border-white/10 bg-black/20"
@@ -456,14 +460,16 @@ function MatchCard({
       <p className="text-sm leading-7 text-slate-300">{match.whyItWorks}</p>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5 rounded-2xl border border-white/8 bg-black/20 p-3">
+        <div className="space-y-1.5 rounded-lg border border-stone-200/10 bg-[#181b21] p-3">
           <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-slate-500">
             <Thermometer className="h-3.5 w-3.5" />
             適飲溫度
           </p>
-          <p className="text-sm text-stone-100">{match.servingTemp}</p>
+          <p className="font-mono tabular-nums text-sm text-stone-100">
+            {match.servingTemp}
+          </p>
         </div>
-        <div className="space-y-1.5 rounded-2xl border border-white/8 bg-black/20 p-3">
+        <div className="space-y-1.5 rounded-lg border border-stone-200/10 bg-[#181b21] p-3">
           <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-slate-500">
             <Timer className="h-3.5 w-3.5" />
             醒酒建議
@@ -474,14 +480,14 @@ function MatchCard({
         </div>
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-amber-400/20 bg-amber-500/8 p-4">
+      <div className="space-y-2 rounded-lg border border-amber-300/18 bg-amber-400/6 p-4">
         <p className="text-[11px] uppercase tracking-[0.24em] text-amber-200/80">
           WSET 考點
         </p>
         <p className="text-sm leading-7 text-amber-50/85">{match.wsetHook}</p>
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+      <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
         <p className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
           桌上怎麼說
         </p>
@@ -495,7 +501,7 @@ function MatchCard({
           type="button"
           onClick={() => onCopy(match.id, match.tableScript)}
           aria-live="polite"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2.5 text-sm text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           {copyState === "copied" ? (
             <Check className="h-4 w-4" />
@@ -512,7 +518,7 @@ function MatchCard({
         {match.grapeSlug ? (
           <Link
             href={`/wines/grapes#${match.grapeSlug}`}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/6 px-4 py-2.5 text-sm text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#13151a] px-4 py-2.5 text-sm text-slate-300 transition duration-150 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
             查看葡萄結構
             <ArrowRight className="h-4 w-4" />

@@ -47,3 +47,25 @@
   - 完成 `/wines/picker` SEO `metadata` 與完整三路線入口頁（`md:grid-cols-3` 全幅版面），打通 `/wines` ↔ `/wines/picker` ↔ `/wines/wset` ↔ `/wines/grapes`。
 - [x] **Step 6：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**
   - 完成全套靜態檢查與安全推送至遠端分支。
+
+---
+
+# Task Archive：全站去 AI 感升級（Editorial Cellar v2.0）
+
+- **結案日期**：2026-11-28
+- **最終驗收輪次**：Round 2
+- **最終成熟度總分**：**9.5 / 10.0**（五維度：1.9 / 1.9 / 1.9 / 1.9 / 1.9，零上市紅線）
+- **搭配 GitHub 開源專案**：`emilkowalski/sonner`、`pacocoursey/cmdk`、`pbakaus/impeccable`、`emilkowalski/skills`、`Liftof/editorial-ui`
+- **靜態建置驗證**：`npx tsc --noEmit`、`npm run lint`、`npm run test -- --run`（29/29 通過）、`npm run build`（24/24 靜態頁生成）全數通過。
+
+## 已完成並驗收通過之任務紀錄
+
+- [x] **Step 1：安裝 `sonner` 與 `cmdk` 並升級 Anti-AI 設計系統文件**（`package.json`, `docs/DESIGN_SYSTEM.md`）
+- [x] **Step 2：升級全站字體排印（`Noto Serif TC` + `JetBrains Mono`）、紙感底紋、`Sonner` Toast 與 SEO Meta**（`src/app/layout.tsx`, `src/app/globals.css`）
+- [x] **Step 3：建立 `cmdk` 全站快速檢索指令盤（`⌘K`，含中文葡萄別名、遮罩點擊關閉與 44px ESC）並改造 `SiteHeader` 刊頭**（`src/components/command-search.tsx`, `src/components/site-header.tsx`, `src/app/layout.tsx`）
+- [x] **Step 4：重塑核心共用視覺元件（去玻璃光球、改 1px 報刊細線）**（`src/components/tag.tsx`, `src/components/section-heading.tsx`, `src/components/category-hero.tsx`）
+- [x] **Step 5：重塑卡片與長文閱讀器（去漸層格紋、改印刷帳冊與 70ch 紙本排印）**（`src/components/drink-card.tsx`, `src/components/content-meta-grid.tsx`, `src/components/markdown-article.tsx`）
+- [x] **Step 6：重塑首頁雜誌封面版面（四館典藏索引＋實戰精選索引零重複，消除 AI 自述與假數據卡）**（`src/components/home-hero.tsx`, `src/app/page.tsx`）
+- [x] **Step 7：葡萄酒窖與酒款頁深度去 AI 化（動態酒款速覽卡、移除硬編碼版面解說與多餘外框）**（`src/app/wines/page.tsx`, `src/app/wines/[slug]/page.tsx`）
+- [x] **Step 8：整合 `Sonner` 質感通知並統一紅酒工具頁的霧面細線風格**（`src/components/shelf-wine-picker.tsx`, `src/components/wset-dual-explorer.tsx`, `src/components/wine-sat-card.tsx`）
+- [x] **Step 9：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**

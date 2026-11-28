@@ -15,6 +15,7 @@ import {
   Utensils,
   Wine,
 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Tag } from "@/components/tag";
 import type {
@@ -80,12 +81,15 @@ export function WsetDualExplorer({
         typeof navigator.clipboard.writeText !== "function"
       ) {
         setCopyState("unsupported");
+        toast.error("目前環境無法自動複製，請長按文字複製");
         return;
       }
       await navigator.clipboard.writeText(activeScenario.tableScript);
       setCopyState("copied");
+      toast.success("已複製餐桌話術，可直接貼上或使用");
     } catch {
       setCopyState("unsupported");
+      toast.error("目前環境無法自動複製，請長按文字複製");
     }
   };
 
@@ -121,7 +125,7 @@ export function WsetDualExplorer({
                 aria-controls={`scenario-panel-${scenario.id}`}
                 aria-selected={isActive}
                 onClick={() => setActiveScenarioId(scenario.id)}
-                className={`min-h-[44px] rounded-full border px-4 py-2.5 text-sm transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${
+                className={`min-h-[44px] rounded-full border px-4 py-2.5 text-sm transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${
                   isActive
                     ? "border-rose-400/40 bg-rose-500/15 text-rose-50"
                     : "border-white/10 bg-white/6 text-slate-300 hover:border-white/20 hover:bg-white/10"
@@ -141,7 +145,7 @@ export function WsetDualExplorer({
             tabIndex={0}
             className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
-            <div className="space-y-5 rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl">
+            <div className="space-y-5 rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Tag tone="amber">{activeScenario.subtitle}</Tag>
@@ -167,7 +171,7 @@ export function WsetDualExplorer({
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+                <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
                   <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
                     適飲溫度
                   </p>
@@ -175,7 +179,7 @@ export function WsetDualExplorer({
                     {activeScenario.servingTemp}
                   </p>
                 </div>
-                <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+                <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
                   <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
                     醒酒建議
                   </p>
@@ -185,7 +189,7 @@ export function WsetDualExplorer({
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-2xl border border-amber-400/20 bg-amber-500/8 p-4">
+              <div className="space-y-3 rounded-lg border border-amber-300/18 bg-amber-400/6 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-[11px] uppercase tracking-[0.25em] text-amber-200/80">
                     可直接照唸的話術
@@ -194,7 +198,7 @@ export function WsetDualExplorer({
                     type="button"
                     onClick={handleCopyScript}
                     aria-live="polite"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/12 px-4 py-2.5 text-xs tracking-[0.16em] text-amber-100 uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-amber-500/18 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-300/22 bg-amber-400/8 px-4 py-2.5 text-xs tracking-[0.16em] text-amber-100 uppercase transition duration-150 hover:bg-amber-500/18 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
                   >
                     {copyState === "copied" ? (
                       <Check className="h-3.5 w-3.5" />
@@ -232,7 +236,7 @@ export function WsetDualExplorer({
                 {etiquetteSteps.map((step) => (
                   <div
                     key={step.step}
-                    className="space-y-3 rounded-[1.4rem] border border-white/8 bg-black/20 p-4"
+                    className="space-y-3 rounded-lg border border-stone-200/10 bg-[#181b21] p-4"
                   >
                     <div className="flex items-center gap-2">
                       <span className="font-serif text-lg text-amber-300">
@@ -279,7 +283,7 @@ export function WsetDualExplorer({
           </div>
 
           <div
-            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/20 p-1"
+            className="inline-flex items-center gap-1 rounded-full border border-stone-200/10 bg-[#181b21] p-1"
             role="group"
             aria-label="視角切換"
           >
@@ -382,7 +386,7 @@ function ModeButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-[44px] rounded-full px-4 py-2.5 text-xs tracking-[0.18em] uppercase transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${
+      className={`min-h-[44px] rounded-full px-4 py-2.5 text-xs tracking-[0.18em] uppercase transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${
         active
           ? "bg-rose-500/20 text-rose-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           : "text-slate-400 hover:text-stone-100"
@@ -405,7 +409,7 @@ function InfoBlock({
   tone: "wine" | "slate";
 }) {
   return (
-    <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+    <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
       <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-slate-500">
         <Icon className="h-3.5 w-3.5" />
         {label}
@@ -424,7 +428,7 @@ function InfoBlock({
 function UnlockBadge({ count }: { count: number }) {
   if (count > 0) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-500/12 px-3 py-1 text-[11px] tracking-[0.18em] text-amber-200 uppercase">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/22 bg-amber-400/8 px-3 py-1 text-[11px] tracking-[0.18em] text-amber-200 uppercase">
         <CheckCircle2 className="h-3.5 w-3.5" />
         已品飲解鎖 {count}
       </span>
@@ -432,7 +436,7 @@ function UnlockBadge({ count }: { count: number }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/6 px-3 py-1 text-[11px] tracking-[0.18em] text-slate-500 uppercase">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200/10 bg-[#13151a] px-3 py-1 text-[11px] tracking-[0.18em] text-slate-500 uppercase">
       <Lock className="h-3.5 w-3.5" />
       尚未解鎖
     </span>
@@ -453,7 +457,7 @@ function RegionCard({
   const isBusiness = mode === "business";
 
   return (
-    <article className="space-y-4 rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl">
+    <article className="space-y-4 rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
@@ -492,7 +496,7 @@ function RegionCard({
               ))}
             </div>
           </div>
-          <div className="space-y-2 rounded-2xl border border-amber-400/20 bg-amber-500/8 p-4">
+          <div className="space-y-2 rounded-lg border border-amber-300/18 bg-amber-400/6 p-4">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-amber-200/80">
               <Sparkles className="h-3.5 w-3.5" />
               商場話術
@@ -512,7 +516,7 @@ function RegionCard({
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+          <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-slate-500">
               <GraduationCap className="h-3.5 w-3.5" />
               考點因果鏈
@@ -546,7 +550,7 @@ function RegionCard({
               <Link
                 key={slug}
                 href={`/wines/${slug}`}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2 text-xs text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2 text-xs text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 {wineTitlesBySlug[slug] ?? slug}
                 <ArrowRight className="h-3 w-3" />
@@ -573,7 +577,7 @@ function WinemakingCard({
   const isBusiness = mode === "business";
 
   return (
-    <article className="space-y-4 rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl">
+    <article className="space-y-4 rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
@@ -586,7 +590,7 @@ function WinemakingCard({
 
       {isBusiness ? (
         <div className="space-y-3">
-          <div className="space-y-2 rounded-2xl border border-amber-400/20 bg-amber-500/8 p-4">
+          <div className="space-y-2 rounded-lg border border-amber-300/18 bg-amber-400/6 p-4">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-amber-200/80">
               <Sparkles className="h-3.5 w-3.5" />
               業務記憶點
@@ -595,7 +599,7 @@ function WinemakingCard({
               {topic.businessTakeaway}
             </p>
           </div>
-          <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+          <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
             <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
               桌上怎麼說
             </p>
@@ -606,7 +610,7 @@ function WinemakingCard({
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="space-y-2 rounded-2xl border border-white/8 bg-black/20 p-4">
+          <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
             <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-slate-500">
               <GraduationCap className="h-3.5 w-3.5" />
               釀造機制
@@ -640,7 +644,7 @@ function WinemakingCard({
               <Link
                 key={slug}
                 href={`/wines/${slug}`}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2 text-xs text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2 text-xs text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
               >
                 {wineTitlesBySlug[slug] ?? slug}
                 <ArrowRight className="h-3 w-3" />
@@ -665,14 +669,14 @@ function EmptyState({
   cta: string;
 }) {
   return (
-    <div className="space-y-4 rounded-[1.85rem] border border-dashed border-white/15 bg-white/4 p-8 text-center">
+    <div className="space-y-4 rounded-xl border border-dashed border-stone-200/20 bg-[#181b21] p-8 text-center">
       <p className="font-serif text-2xl text-stone-100">{title}</p>
       <p className="mx-auto max-w-md text-sm leading-7 text-slate-400">
         {description}
       </p>
       <Link
         href={href}
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-5 py-2.5 text-sm text-rose-100 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-5 py-2.5 text-sm text-rose-100 transition duration-150 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
       >
         {cta}
         <ArrowRight className="h-4 w-4" />

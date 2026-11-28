@@ -16,7 +16,7 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
   return (
     <article
       id={profile.slug}
-      className="rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl"
+      className="rounded-xl border border-stone-200/10 bg-[#13151a] p-6"
     >
       <div className="space-y-5">
         <div className="space-y-3">
@@ -43,7 +43,7 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
           </div>
         </div>
 
-        <div className="grid gap-3 rounded-[1.4rem] border border-white/8 bg-black/20 p-4 sm:grid-cols-2">
+        <div className="grid gap-3 rounded-lg border border-stone-200/10 bg-[#181b21] p-4 sm:grid-cols-2">
           <Stat label="酒體" value={profile.body} />
           <Stat label="酸度" value={profile.acidity} />
           {profile.tannin ? <Stat label="單寧" value={profile.tannin} /> : null}
@@ -95,7 +95,7 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
         </section>
 
         {hasBusinessBlock ? (
-          <section className="space-y-4 rounded-[1.4rem] border border-amber-400/20 bg-amber-500/8 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+          <section className="space-y-4 rounded-xl border border-amber-300/20 bg-amber-400/6 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             <p className="text-[11px] uppercase tracking-[0.3em] text-amber-300/80">
               商場一句話
             </p>
@@ -122,7 +122,7 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
         ) : null}
 
         {hasExamBlock ? (
-          <section className="space-y-4 rounded-[1.4rem] border border-white/8 bg-black/20 p-5">
+          <section className="space-y-4 rounded-lg border border-stone-200/10 bg-[#181b21] p-5">
             <p className="text-[11px] uppercase tracking-[0.3em] text-slate-500">
               WSET 經典產區與考點
             </p>
@@ -139,7 +139,7 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
               </div>
             ) : null}
             {profile.examTip ? (
-              <div className="space-y-2 rounded-2xl border border-white/8 bg-white/4 p-4">
+              <div className="space-y-2 rounded-2xl border border-stone-200/10 bg-[#181b21] p-4">
                 <p className="text-[11px] uppercase tracking-[0.25em] text-amber-300/80">
                   考點提示
                 </p>

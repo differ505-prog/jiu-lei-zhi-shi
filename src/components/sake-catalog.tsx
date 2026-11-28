@@ -27,7 +27,7 @@ export function SakeCatalog({ notes }: SakeCatalogProps) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-4 rounded-[1.75rem] border border-white/10 bg-white/6 p-5 backdrop-blur-xl">
+      <div className="space-y-4 rounded-xl border border-stone-200/10 bg-[#13151a] p-5">
         <div className="flex flex-wrap gap-3">
           {categories.map((category) => {
             const active = category === activeCategory;

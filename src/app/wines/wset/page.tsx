@@ -95,7 +95,7 @@ export default async function WsetRedWinePage() {
           {dashboardStats.map((stat) => (
             <div
               key={stat.label}
-              className="relative overflow-hidden rounded-[1.85rem] border border-white/10 bg-white/6 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.26)] backdrop-blur-xl"
+              className="relative overflow-hidden rounded-xl border border-stone-200/10 bg-[#13151a] p-6"
             >
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
               <div className="space-y-4">
@@ -128,7 +128,7 @@ export default async function WsetRedWinePage() {
         </div>
 
         {progress.totalRedNotes === 0 ? (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.85rem] border border-dashed border-amber-400/30 bg-amber-500/8 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-amber-400/30 bg-amber-400/6 p-6">
             <div className="space-y-2">
               <p className="text-[11px] uppercase tracking-[0.3em] text-amber-200/80">
                 Start Your Journey
@@ -147,7 +147,7 @@ export default async function WsetRedWinePage() {
             </div>
             <Link
               href="/wines"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/12 px-5 py-2.5 text-sm text-amber-100 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-500/18 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-300/22 bg-amber-400/8 px-5 py-2.5 text-sm text-amber-100 transition duration-200 hover:bg-amber-500/18 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
             >
               前往葡萄酒窖
               <ArrowRight className="h-4 w-4" />
@@ -170,7 +170,7 @@ export default async function WsetRedWinePage() {
       <section className="grid gap-4 sm:grid-cols-3">
         <Link
           href="/wines/picker"
-          className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          className="group rounded-xl border border-stone-200/10 bg-[#13151a] p-6 transition duration-200 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           <div className="space-y-3">
             <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">
@@ -191,7 +191,7 @@ export default async function WsetRedWinePage() {
 
         <Link
           href="/wines/grapes"
-          className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          className="group rounded-xl border border-stone-200/10 bg-[#13151a] p-6 transition duration-200 hover:border-rose-400/20 hover:bg-rose-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           <div className="space-y-3">
             <p className="text-[11px] uppercase tracking-[0.3em] text-rose-200/80">
@@ -212,7 +212,7 @@ export default async function WsetRedWinePage() {
 
         <Link
           href="/wines"
-          className="group rounded-[1.85rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-amber-400/20 hover:bg-amber-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          className="group rounded-xl border border-stone-200/10 bg-[#13151a] p-6 transition duration-200 hover:border-amber-400/20 hover:bg-amber-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           <div className="space-y-3">
             <p className="text-[11px] uppercase tracking-[0.3em] text-amber-200/80">
