@@ -15,6 +15,7 @@ alwaysApply: true
 2. **商業上市級實作標準**：
    - **零半成品**：嚴禁留下死按鈕、假數據佔位符（`TODO` / `Lorem ipsum`）或未處理的異常捕捉（`try/catch` 必須提供用戶可理解的錯誤回饋與重試入口）。
    - **設計系統一致**：嚴格使用 `./docs/DESIGN_SYSTEM.md` 定義的色彩 Token、圓角半徑與 4/8px 間距倍數。
+   - **文案去 AI 味**：使用者可見文案一律遵守 `./docs/COPYWRITING_HUMANIZER.md`（禁絕元敘事自述、膨脹修辭、否定排比、破折號夾心與 SaaS 行銷語），並保留全部事實與專業準確度。
    - **全狀態與多端覆蓋**：主動補齊骨架屏 Loading、帶引導按鈕的 Empty 空狀態、Hover/Active/Focus 微互動、鍵盤無障礙（Esc/Enter）與 Mobile 斷點（觸控區 >= 44px）。
 3. **Build Gate 靜態驗證（強制）**：
    - 修改完成後，執行專案既有的靜態檢查或編譯指令（例如 `npm run typecheck && npm run lint && npm run build`），確保無任何語法或型別錯誤。

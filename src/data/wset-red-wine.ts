@@ -21,7 +21,7 @@ export const businessScenarios: BusinessScenarioCard[] = [
     decantingGuide:
       "開瓶後倒進醒酒器 30–45 分鐘，讓緊密的單寧先鬆開；年份越新，醒酒越久。",
     tableScript:
-      "這支我建議配您的牛排，它的單寧結構清楚、帶黑醋栗與雪松的香氣，跟肉汁的油脂會互相襯托，不會只剩腥味。",
+      "配您的牛排，建議從這支開始。單寧結構清楚、黑醋栗與雪松的香氣會跟肉汁的油脂互相襯托，不會只剩腥味。",
     avoidNote:
       "避免選單寧過高、酒體過輕的紅酒；那會讓肉汁的油膩感留在口中，反而顯得單澀。",
   },
@@ -35,7 +35,7 @@ export const businessScenarios: BusinessScenarioCard[] = [
     decantingGuide:
       "若酒體飽滿（Full-bodied）可醒 20 分鐘；若偏輕盈，則開瓶即飲、避免過度氧化讓果香流失。",
     tableScript:
-      "這支的果香比較熟、帶一點微甜，跟醬燉的鹹甜感很合；它的單寧不咬口，桌上長輩也會覺得好入口。",
+      "桌上有紅燒跟滷味，開南義風乾紅酒大家接受度最高。果香熟、帶一點微甜，剛好接住醬燉的鹹甜，單寧也不咬口。",
     avoidNote:
       "避免高酸度、高單寧的紅酒搭配甜醬菜，容易放大澀感；也別選氣泡型搭配台式熱炒。",
   },
@@ -49,7 +49,7 @@ export const businessScenarios: BusinessScenarioCard[] = [
     decantingGuide:
       "不必長醒；這類風格重果香，過度醒酒反而會讓甜果香變平、開瓶即飲最俐落。",
     tableScript:
-      "我特別挑了單寧比較柔、甜度高一點的，入口是熟果香而不是澀感，會比一般紅酒更好喝。",
+      "這支單寧比較柔、甜度高一點，入口是熟果香而不是澀感，會比一般紅酒更好喝。",
     avoidNote:
       "避免 Nebbiolo 與年輕 Cabernet Sauvignon；也避免在對方還沒喝第一口前反覆強調「單寧結構」，只會增加心理阻力。",
   },
@@ -63,7 +63,7 @@ export const businessScenarios: BusinessScenarioCard[] = [
     decantingGuide:
       "Pinot Noir 與 Sangiovese 醒 20–30 分鐘；Barolo 等 Nebbiolo 需更久，約 60 分鐘以上香氣與單寧才會完全展開。",
     tableScript:
-      "這支用的是 Sangiovese，酸度漂亮、有番茄葉與乾草本的香氣，屬於餐桌上很能帶動話題的義大利紅酒。",
+      "義大利紅酒裡我最推 Sangiovese，酸度漂亮、有番茄葉與乾草本的香氣，餐桌上很能帶動話題。",
     avoidNote:
       "避免在第一次點酒就說「這是某某年份的某某款冠軍酒」；話術要留給點第二支時再收，否則第一杯就變成炫技。",
   },
@@ -308,7 +308,7 @@ export const wsetWinemakingTopics: WsetWinemakingCard[] = [
     businessTakeaway:
       "單寧來自葡萄皮與籽，浸皮時間越長，單寧與色素越多，這就是「紅酒比白酒澀」的來源。",
     tableScript:
-      "這支在葡萄皮接觸汁液的時間比較長，所以結構更厚、也更能撐住牛排這種油脂重的菜。",
+      "葡萄皮跟汁液接觸的時間比較長，結構會更厚，也更能撐住牛排這種油脂重的菜。",
     examMechanism:
       "紅酒發酵後進行浸皮（maceration），酒精萃取出葡萄皮中的花青素與單寧。浸皮時間與溫度決定顏色、單寧與口感；過度萃取會帶出粗澀感與青味（pyrazine）。",
     aromaImpact: ["色素與單寧增加", "果皮香氣萃出", "過長會出現青草與生硬感"],
@@ -327,9 +327,9 @@ export const wsetWinemakingTopics: WsetWinemakingCard[] = [
     title: "橡木桶熟成與香氣層次",
     englishTerm: "Oak Maturation",
     businessTakeaway:
-      "橡木桶不只是「讓酒變香」，它同時提供氧氣讓酒穩定、並把單寧柔化，是紅酒結構的重要工程。",
+      "橡木桶除了讓酒變香，還提供氧氣讓酒穩定、把單寧柔化，是紅酒結構的重要工程。",
     tableScript:
-      "這支有經過橡木桶熟成，所以香氣裡有香草和烤吐司的調，層次比只用不鏽鋼桶發酵的更厚。",
+      "有經過橡木桶熟成，香氣裡就會有香草和烤吐司的調，層次比只用不鏽鋼桶發酵的更厚。",
     examMechanism:
       "橡木桶熟成讓酒液進行緩慢氧化，促進酯類與木質素香氣生成，並使單寧聚合而變得柔順。新桶（new oak）帶出香草、椰香、焦糖與丁香；老桶（used oak）則更中性。",
     aromaImpact: ["香草與椰香", "焦糖與丁香", "煙燻與皮革（三級香氣）"],
@@ -351,7 +351,7 @@ export const wsetWinemakingTopics: WsetWinemakingCard[] = [
     businessTakeaway:
       "把葡萄放在通風室裡風乾脫水再釀酒，糖分與風味被濃縮，酒體飽滿、單寧圓潤、尾韻帶微甜。",
     tableScript:
-      "這支用的是風乾葡萄法，所以酒體比較飽滿、甜度高一點但酒精也高，配滷燉或燒肉特別舒服。",
+      "風乾葡萄法做出來的，酒體比較飽滿、甜度高一點但酒精也高，配滷燉或燒肉特別舒服。",
     examMechanism:
       "Appassimento 讓葡萄在採收後緩慢脫水（通常數週至數月），糖分、果酸與風味物質高度濃縮，酒精與殘糖上升，產生了果乾（葡萄乾、無花果乾）與甜香料的典型香氣，是 Amarone 風格的核心工法。",
     aromaImpact: ["葡萄乾與無花果乾", "黑巧克力", "肉桂與丁香（甜香料）", "熟糖"],
@@ -371,9 +371,9 @@ export const wsetWinemakingTopics: WsetWinemakingCard[] = [
     title: "瓶陳與酒標分級判讀",
     englishTerm: "Bottle Ageing & Label Hierarchy",
     businessTakeaway:
-      "同樣是波爾多，年份、產區等級與酒標上的關鍵字，會直接決定這支酒值不值得現在開。",
+      "同樣是波爾多，年份、產區等級與酒標上的關鍵字，會直接決定值不值得現在開。",
     tableScript:
-      "這支的年份與產區等級都不錯，現在正處在它最好的階段，建議現在開、喝完不必再留。",
+      "年份與產區等級都不錯，現在正處在它最好的階段，建議現在開、喝完不必再留。",
     examMechanism:
       "紅酒多在裝瓶後才進入瓶陳階段，單寧與香氣需要時間整合（瓶陳可能長達數十年）。判讀酒標時應依序確認產區法規（appellation）、村莊／等級分類、年份與裝瓶年份，再對照適飲期。",
     aromaImpact: ["瓶陳帶出皮革與菸草", "成熟水果香", "風乾香氣（陳年紅酒）"],
@@ -397,7 +397,7 @@ export const wsetRedFlashcards: WsetFlashcard[] = [
     category: "商場應對",
     prompt: "客戶說「我不愛喝澀的紅酒」，你會怎麼點？",
     businessAnswer:
-      "改推單寧中低的 Merlot、Grenache 或 Pinot Noir，並主動說明「這支成熟果香、單寧柔」，把重點放在好喝而非年份。",
+      "改推單寧中低的 Merlot、Grenache 或 Pinot Noir，說明「成熟果香、單寧柔」，把重點放在好喝而不是年份。",
     examKeypoint:
       "Merlot 在波爾多右岸為主導品種，單寧較 Cabernet Sauvignon 低；Grenache 單寧中低但酒精度高。",
   },
@@ -422,7 +422,7 @@ export const wsetRedFlashcards: WsetFlashcard[] = [
   {
     id: "fc-04",
     category: "商場應對",
-    prompt: "客人問「這支要醒多久」，你怎麼判斷？",
+    prompt: "客人問「要醒多久」，你怎麼判斷？",
     businessAnswer:
       "年輕高單寧厚酒體醒 30–60 分鐘；Pinot Noir 等細緻風格不需久醒，開瓶即飲避免香氣流失。",
     examKeypoint:

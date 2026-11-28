@@ -69,3 +69,23 @@
 - [x] **Step 7：葡萄酒窖與酒款頁深度去 AI 化（動態酒款速覽卡、移除硬編碼版面解說與多餘外框）**（`src/app/wines/page.tsx`, `src/app/wines/[slug]/page.tsx`）
 - [x] **Step 8：整合 `Sonner` 質感通知並統一紅酒工具頁的霧面細線風格**（`src/components/shelf-wine-picker.tsx`, `src/components/wset-dual-explorer.tsx`, `src/components/wine-sat-card.tsx`）
 - [x] **Step 9：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**
+
+---
+
+# Task Archive：全站文案去 AI 味（台灣繁中 Humanizer＋自動化品管防線）
+
+- **結案日期**：2026-11-28
+- **最終驗收輪次**：Round 2
+- **最終成熟度總分**：**9.6 / 10.0**（五維度：1.9 / 1.9 / 1.9 / 1.9 / 2.0，零上市紅線）
+- **搭配 GitHub 開源專案**：`nagameTW/formosa-humanizer`、`kevintsai1202/Humanizer-zh-TW`、`op7418/Humanizer-zh`、`blader/humanizer`、`fengxingxuerong/quaiwei`、`seyedehsanhadi/sloptrim`
+- **靜態建置驗證**：`npx tsc --noEmit`、`npm run lint`、`npm run test -- --run`（42/42 通過，含 13 條 `copy-humanizer` 防線）、`npm run build`（24/24 靜態頁生成）全數通過。
+
+## 已完成並驗收通過之任務紀錄
+
+- [x] **Step 1：建立台灣繁中去 AI 味寫作憲章**（`docs/COPYWRITING_HUMANIZER.md`, `.cursor/rules/ui-executor.mdc`）
+- [x] **Step 2：去 AI 化首頁與烈酒館藏首頁文案**（`src/components/home-hero.tsx`, `src/app/page.tsx`, `src/app/spirits/page.tsx`）
+- [x] **Step 3：去 AI 化清酒、調酒與葡萄酒總覽頁文案**（`src/app/sakes/page.tsx`, `src/app/mixology/page.tsx`, `src/app/wines/page.tsx`）
+- [x] **Step 4：去 AI 化紅酒三大工具頁導言與葡萄頁樣式對齊**（`src/app/wines/picker/page.tsx`, `src/app/wines/grapes/page.tsx`, `src/app/wines/wset/page.tsx`）
+- [x] **Step 5：去 AI 化商務餐桌話術與紅酒資料集**（`src/data/wset-red-wine.ts`, `src/data/shelf-picker.ts`, `src/data/grape-varieties.ts`）
+- [x] **Step 6：去 AI 化互動元件文案與紅酒／烈酒／調酒正文筆記**（`src/components/shelf-wine-picker.tsx`, `src/components/wset-dual-explorer.tsx`, `content/wines/rocca-parelli-appassimento.md`, `content/spirits/nikka-frontier.md`, `content/mixology/modern-highball-heavy-guide.md`）
+- [x] **Step 7：建立離線 AI 腔調品管測試（`src/lib/copy-humanizer.test.ts`）並完成全站靜態總檢與推送**

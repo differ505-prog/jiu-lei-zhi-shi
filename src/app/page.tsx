@@ -44,7 +44,7 @@ export default async function Home() {
         <SectionHeading
           eyebrow="Editorial Selection"
           title="實戰精選索引"
-          description="三條最常被使用的動線：從超市選酒、到商務餐桌、再到單一瓶酒的完整解析。"
+          description="三條最常用的動線：超市選酒、飯局點酒，還有單一瓶酒的完整解析。"
         />
 
         <ul className="divide-y divide-stone-200/10 border-y border-stone-200/10">
@@ -79,7 +79,7 @@ export default async function Home() {
         <SectionHeading
           eyebrow="最新筆記"
           title="各分類最新筆記"
-          description="四條內容主線同步更新，讓你從首頁就能快速切入最新的品飲紀錄與知識整理。"
+          description="各館最新筆記都在這裡，想找哪一類直接往下翻。"
         />
 
         <div className="space-y-12">

@@ -79,7 +79,7 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
     bestFor: ["鴨胸", "烤菇", "鮭魚", "法式前菜"],
     styleNotes: ["冷涼產區更偏酸與礦感", "成熟產區會更有熟果與甜香料感"],
     summary:
-      "Pinot Noir 不是靠厚重取勝，而是靠透明感、細節與香氣層次建立高級感。",
+      "Pinot Noir 靠的是透明感、細節與香氣層次，不靠厚度。",
     wsetLevel: "L2",
     climate: "冷涼（勃艮第 Burgundy、美國俄勒岡 Willamette Valley）",
     classicRegions: [
@@ -216,7 +216,7 @@ export const grapeVarieties: GrapeVarietyProfile[] = [
       "義大利皮埃蒙特 Langhe Nebbiolo DOC",
     ],
     businessPitch:
-      "松露、燉牛肉、熟成起司這種需要深度的場合，用 Nebbiolo 點題最有說服力——但要記得它年輕時緊，別第一次就硬開。",
+      "松露、燉牛肉、熟成起司這種需要深度的場合，用 Nebbiolo 點題最有說服力。不過它年輕時很緊，別第一次就硬開。",
     bestOccasions: [
       "展現內行品味與話題感",
       "頂級食材宴席",

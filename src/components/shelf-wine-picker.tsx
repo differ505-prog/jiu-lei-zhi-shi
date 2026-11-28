@@ -88,15 +88,15 @@ export function ShelfWinePicker({
         typeof navigator.clipboard.writeText !== "function"
       ) {
         setCopyFeedback({ id, status: "unsupported" });
-        toast.error("目前環境無法自動複製，請長按文字複製");
+        toast.error("無法自動複製，請長按文字選取");
         return;
       }
       await navigator.clipboard.writeText(script);
       setCopyFeedback({ id, status: "copied" });
-      toast.success("已複製餐桌話術，可直接貼上或使用");
+      toast.success("已複製話術");
     } catch {
       setCopyFeedback({ id, status: "unsupported" });
-      toast.error("目前環境無法自動複製，請長按文字複製");
+      toast.error("無法自動複製，請長按文字選取");
     }
   };
 
@@ -133,7 +133,7 @@ export function ShelfWinePicker({
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2.5 text-xs text-rose-100 transition duration-150 hover:bg-rose-500/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
             <ArrowDown className="h-3.5 w-3.5" />
-            跳看掃描結果
+            看掃描結果
           </a>
           <button
             type="button"
@@ -141,7 +141,7 @@ export function ShelfWinePicker({
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-200/10 bg-[#181b21] px-4 py-2.5 text-xs text-slate-300 transition duration-150 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            重設為全聯日常
+            重設
           </button>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function ShelfWinePicker({
         <StepGroup
           step="1"
           title="今天要配什麼菜？"
-          hint="先決定場景，後面的預算與口感才有意義。"
+          hint="先選場景，後面的預算與口感都會跟著換。"
           columns={4}
         >
           {shelfOccasionOptions.map((option) => (
@@ -167,7 +167,7 @@ export function ShelfWinePicker({
         <StepGroup
           step="2"
           title="今天在什麼通路買？"
-          hint="預算帶決定了該看哪些酒標分級，也決定了該避開什麼雷。"
+          hint="不同價位該看的酒標分級不一樣，雷也不同。"
         >
           {shelfBudgetOptions.map((option) => (
             <OptionButton
@@ -182,7 +182,7 @@ export function ShelfWinePicker({
         <StepGroup
           step="3"
           title="你想要什麼口感？"
-          hint="同一支酒在不同人嘴裡是不同角色，這題決定單寧與果香的比重。"
+          hint="這題決定單寧與果香的比重。"
         >
           {shelfPalateOptions.map((option) => (
             <OptionButton
@@ -511,8 +511,8 @@ function MatchCard({
           {copyState === "copied"
             ? "已複製"
             : copyState === "unsupported"
-              ? "請長按文字複製"
-              : "一鍵複製話術"}
+              ? "請長按選取"
+              : "複製話術"}
         </button>
 
         {match.grapeSlug ? (

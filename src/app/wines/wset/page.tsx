@@ -79,7 +79,7 @@ export default async function WsetRedWinePage() {
       <CategoryHero
         eyebrow="WSET RED WINE × BUSINESS"
         title="紅酒商務實戰 × WSET 修煉地圖"
-        description="把 WSET L2 紅酒的產區因果、釀造機制與 SAT 結構，翻譯成飯局上可以直接使用的點酒邏輯與話術。同一份知識庫，兩種視角：商場實戰看怎麼說，WSET 考照看為什麼。"
+        description="飯局上怎麼點、怎麼說，跟 WSET L2 考照為什麼這樣答，兩件事一次看。產區因果、釀造機制與 SAT 結構都收在裡面。"
         hint="飯局點酒、一句話術、SAT 考點連動"
         tone="wine"
       />
@@ -88,7 +88,7 @@ export default async function WsetRedWinePage() {
         <SectionHeading
           eyebrow="Progress Dashboard"
           title="你的紅酒修煉進度"
-          description="進度會隨著葡萄酒窖中的紅酒品飲筆記自動累積。每記錄一支紅酒，就會依其產區、品種與釀造法點亮對應的產區群與工藝卡。"
+          description="記過的紅酒會自動點亮對應的產區群與工藝卡，看得進度到哪了。"
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

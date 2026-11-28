@@ -22,35 +22,35 @@ export default function WineGrapesPage() {
       <CategoryHero
         eyebrow="葡萄品種指南"
         title="各種葡萄的口感知識"
-        description="把常見紅白葡萄拆成真正喝得出來的語言：酒體、酸度、單寧、香氣方向、口感印象與餐搭建議，建立你自己的葡萄風味地圖。"
+        description="常見紅白葡萄拆成喝得出來的語言：酒體、酸度、單寧、香氣方向、口感印象與餐搭建議。照著看過一遍，買酒時就有底。"
         hint="風味、結構、搭餐"
         tone="wine"
       />
 
       <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
+        {/* SectionHeading 已內建底部 1px 細線，外層不再包框，避免雙重邊線。 */}
+        <div className="rounded-xl bg-[#13151a] p-6">
           <SectionHeading
             eyebrow="閱讀方式"
             title="先抓結構，再記香氣"
-            description="學葡萄品種最有效的方法，不是死背產區，而是先建立結構感：它是厚還是輕、酸度高不高、單寧會不會收口，最後再把香氣與餐搭連起來。"
+            description="記葡萄別硬背產區，先看結構：厚還是輕、酸度高不高、單寧會不會收口，再把香氣與餐搭接上去。"
           />
         </div>
-
-        <div className="rounded-xl border border-stone-200/10 bg-[#181b21] p-6">
+        <div className="rounded-xl border border-stone-200/10 bg-[#13151a] p-6">
           <div className="space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.32em] text-slate-500">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
               快速提示
             </p>
             <div className="space-y-3">
               {readingNotes.map((item) => (
-                <div key={item} className="rounded-2xl border border-stone-200/10 bg-[#181b21] p-4">
+                <div key={item} className="rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
                   <p className="text-sm leading-7 text-slate-300">{item}</p>
                 </div>
               ))}
             </div>
             <Link
               href="/wines"
-              className="inline-flex items-center gap-2 rounded-full border border-rose-300/22 bg-rose-400/8 px-4 py-2 text-sm text-rose-100 transition duration-200 hover:bg-rose-500/15"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rose-300/22 bg-rose-400/8 px-4 py-2 text-sm text-rose-100 transition duration-150 hover:border-rose-300/40 hover:bg-rose-400/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
             >
               回到葡萄酒窖
               <ArrowRight className="h-4 w-4" />

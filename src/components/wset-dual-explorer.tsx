@@ -81,15 +81,15 @@ export function WsetDualExplorer({
         typeof navigator.clipboard.writeText !== "function"
       ) {
         setCopyState("unsupported");
-        toast.error("目前環境無法自動複製，請長按文字複製");
+        toast.error("無法自動複製，請長按文字選取");
         return;
       }
       await navigator.clipboard.writeText(activeScenario.tableScript);
       setCopyState("copied");
-      toast.success("已複製餐桌話術，可直接貼上或使用");
+      toast.success("已複製話術");
     } catch {
       setCopyState("unsupported");
-      toast.error("目前環境無法自動複製，請長按文字複製");
+      toast.error("無法自動複製，請長按文字選取");
     }
   };
 
@@ -208,8 +208,8 @@ export function WsetDualExplorer({
                     {copyState === "copied"
                       ? "已複製"
                       : copyState === "unsupported"
-                        ? "請長按文字複製"
-                        : "一鍵複製話術"}
+                        ? "請長按選取"
+                        : "複製話術"}
                   </button>
                 </div>
                 <p className="text-sm leading-7 text-amber-50/90">

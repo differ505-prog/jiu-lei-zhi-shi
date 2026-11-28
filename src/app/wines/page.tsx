@@ -33,7 +33,7 @@ export default async function WinesPage() {
     {
       label: "指南篇數",
       value: String(guideCount).padStart(2, "0"),
-      description: "方法論層面的選酒框架，協助判讀評分與年份。",
+      description: "看懂評分門檻與年份波動，買酒比較有底。",
     },
   ];
 
@@ -48,7 +48,7 @@ export default async function WinesPage() {
       <CategoryHero
         eyebrow="葡萄酒酒窖"
         title="葡萄酒窖"
-        description="從年份、國家、產區到葡萄品種與酒體結構，把每一瓶酒的風格輪廓整理成可回看、可比較的知識筆記。"
+        description="年份、國家、產區、葡萄品種與酒體結構，每瓶酒都寫清楚了，好比較也好回頭查。"
         hint="年份、國家、酒體結構"
         tone="wine"
       />
@@ -57,7 +57,7 @@ export default async function WinesPage() {
         <SectionHeading
           eyebrow="Wine Knowledge"
           title="三條路線，一個酒窖"
-          description="還在超市貨架前猶豫不決？用 3 步選酒器 10 秒鎖定不踩雷的酒款與酒標關鍵字；想快速上手點酒與飯局話術，走商務實戰地圖；想從品種結構打底，回到葡萄口感圖鑑。三條路線共用同一份品飲筆記與進度。"
+          description="超市貨架前還在猶豫，先用選酒器 10 秒決定要喝哪瓶；飯局要點酒，走商務實戰地圖；想懂品種結構，看葡萄口感圖鑑。三條路線共用同一份品飲筆記。"
         />
 
         <div className="grid gap-4 md:grid-cols-3">
@@ -118,7 +118,7 @@ export default async function WinesPage() {
                 各種葡萄的口感知識
               </h2>
               <p className="text-sm leading-7 text-stone-400">
-                用結構、酸度、單寧、香氣與搭餐方式，快速建立葡萄品種的辨識力。
+                用結構、酸度、單寧、香氣與搭餐方式，認出每一種葡萄的個性。
               </p>
             </div>
             <span className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-stone-100">
@@ -143,8 +143,8 @@ export default async function WinesPage() {
                   </h2>
                   <p className="text-sm leading-8 text-slate-300 sm:text-base">
                     {featuredIsGuide
-                      ? "這篇目前作為葡萄酒區的主打閱讀，適合先建立評分門檻、樣本數與紅白酒評分差異的基本判讀框架，再回頭挑酒。"
-                      : "這篇目前作為葡萄酒區的主打專題，適合讓讀者從單一酒款切入，理解南義風格、風乾葡萄法與餐搭邏輯如何一起成立。"}
+                      ? "先看評分門檻、樣本數跟紅白酒的評分差，再回頭挑酒會準很多。"
+                      : "從一瓶南義風乾紅酒開始，看風乾葡萄法怎麼影響甜度、酒體跟搭餐。"}
                   </p>
                 </div>
               </div>

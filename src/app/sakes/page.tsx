@@ -10,7 +10,7 @@ export default async function SakesPage() {
       <CategoryHero
         eyebrow="清酒紀行"
         title="清酒紀行"
-        description="以酒造、酒米、精米步合、日本酒度與酸度等欄位拆解清酒風格，並提供 category 篩選器，快速收斂到想喝的方向。"
+        description="按酒造、酒米、精米步合與日本酒度整理清酒筆記，可直接依類型篩選。"
         hint="支援類型篩選"
         tone="rice"
       />

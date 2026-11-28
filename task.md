@@ -3,32 +3,30 @@
 | 項目 | 狀態 |
 | :--- | :--- |
 | **當前輪次** | **Round 2 正式結案（已達標上版）** |
-| **最新總分** | **9.5 / 10.0**（達標門檻：`>= 9.0` 且五維度皆 `>= 1.7` 且零上市紅線） |
-| **上市紅線狀態** | **0 項紅線**（`CLEAN_ANTI_AI_SWEEP`、`tsc`、`eslint`、`29/29 tests`、`next build 24/24 routes` 全數通過） |
-| **核心價值與業務閉環 (2.0)** | **1.9 / 2.0**（首頁四館索引與精選索引零重複；`⌘K` 涵蓋中文葡萄別名、白葡萄副標、酒款與 3 大紅酒工具） |
-| **視覺工藝與品牌信任感 (2.0)** | **1.9 / 2.0**（全站零發光球與玻璃泡泡；`Noto Serif TC` + `JetBrains Mono` + 1px 印刷細線與霧面 `#0c0d10`/`#13151a`） |
-| **微互動與多端適配體驗 (2.0)** | **1.9 / 2.0**（`sonner` Toast、`cmdk` 遮罩關閉＋44px ESC＋清詞、`160ms cubic-bezier` 緩動與導覽防折行） |
-| **極端邊界與防呆韌性 (2.0)** | **1.9 / 2.0**（29/29 測試全過、`cmdk` 空狀態引導與剪貼簿降級 Toast 完整） |
-| **商業細節與上市合規度 (2.0)** | **1.9 / 2.0**（清除公開 Meta 的 `Markdown` 自述、移除硬編碼版面解說句與假數據卡） |
+| **最新總分** | **9.6 / 10.0**（達標門檻：`>= 9.0` 且五維度皆 `>= 1.7` 且零上市紅線） |
+| **上市紅線狀態** | **0 項紅線**（`tsc`、`eslint`、`42/42 tests` 含 13 條 AI 腔調防線、`next build 24/24 routes` 全數通過） |
+| **核心價值與業務閉環 (2.0)** | **1.9 / 2.0**（話術全部脫離「這支…」模板、建立永久性 `copy-humanizer.test.ts` CI 防線） |
+| **視覺工藝與品牌信任感 (2.0)** | **1.9 / 2.0**（`spirits/page.tsx` 改動態規格帳冊、`grapes/page.tsx` 清除殘留 `rounded-2xl`/`rounded-full`） |
+| **微互動與多端適配體驗 (2.0)** | **1.9 / 2.0**（精簡「複製話術」與 Toast 提示、`grapes/page.tsx` 補齊 44px 與焦點環） |
+| **極端邊界與防呆韌性 (2.0)** | **1.9 / 2.0**（42/42 測試全過、掃描清單去重涵蓋 `src/` 與 `content/` 全站檔案） |
+| **商業細節與上市合規度 (2.0)** | **2.0 / 2.0**（全站零 AI 膨脹修辭、零 `category` 程式碼字眼外洩、零語病與中英夾雜） |
 
 ---
 
-# 最終上市成熟度驗收報告（全站去 AI 感升級）
+# 最終上市成熟度驗收報告（全站文案去 AI 味）
 
-- **交付範疇**：導入 `emilkowalski/sonner`、`pacocoursey/cmdk` 並落實 `pbakaus/impeccable`、`emilkowalski/skills` 與 `Liftof/editorial-ui` 標準，全站轉型為「精品酒窖報刊美學（Editorial Cellar v2.0）」，已歸檔至 `docs/task-archive.md`。
-- **關鍵修補回顧（Round 1 8.2 → Round 2 9.5）**：
-  1. 修復 `cmdk` 遮罩點擊無法關閉與 ESC 44px 觸控高度，補齊中文葡萄別名（如黑皮諾、夏多內）搜尋與白葡萄風味副標。
-  2. 區隔首頁 `HomeHero` 四館典藏索引與下方實戰精選索引，移除 `/wines` 多餘外框與引文大圓角。
-  3. 清除 `layout.tsx` 公開 SEO 描述的 `Markdown` 技術自述並統一 `160ms` 緩動曲線與導覽防折行。
+- **交付範疇**：整合 `nagameTW/formosa-humanizer`、`kevintsai1202/Humanizer-zh-TW`、`op7418/Humanizer-zh`、`blader/humanizer` 與 `sloptrim`/`quaiwei` 離線檢查概念，完成全站繁中文案去 AI 味改造與 CI 防線建置，已歸檔至 `docs/task-archive.md`。
+- **關鍵修補回顧（Round 1 8.7 → Round 2 9.6）**：
+  1. 修正 `rocca-parelli-appassimento.md` 語病（「接近親近」、「杯壁掛痕」）與過武斷描述，重寫為自然台灣品飲筆記口吻。
+  2. 移除 `wines/page.tsx` 中英混雜（「有 sense」）、清理 `grapes/page.tsx` 殘留舊圓角與按鈕焦點樣式。
+  3. 去重 `copy-humanizer.test.ts` 掃描陣列，確保每次 `npm run check` 自動攔截 AI 套話回流。
 
 ## 本期結案清單（詳見 `docs/task-archive.md`）
 
-- [x] **Step 1**：安裝 `sonner` 與 `cmdk` 並升級 Anti-AI 設計系統文件
-- [x] **Step 2**：升級全站字體排印、紙感底紋、`Sonner` Toast 與 SEO Meta
-- [x] **Step 3**：建立 `cmdk` 全站快速檢索指令盤（`⌘K`）並改造 `SiteHeader` 刊頭
-- [x] **Step 4**：重塑核心共用視覺元件（去玻璃光球、改 1px 報刊細線）
-- [x] **Step 5**：重塑卡片與長文閱讀器（印刷帳冊與 70ch 紙本排印）
-- [x] **Step 6**：重塑首頁雜誌封面版面（四館索引與精選索引零重複）
-- [x] **Step 7**：葡萄酒窖與酒款頁深度去 AI 化（動態酒款速覽卡）
-- [x] **Step 8**：整合 `Sonner` 質感通知並統一紅酒工具頁風格
-- [x] **Step 9**：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付
+- [x] **Step 1**：建立台灣繁中去 AI 味寫作憲章（`docs/COPYWRITING_HUMANIZER.md`, `.cursor/rules/ui-executor.mdc`）
+- [x] **Step 2**：去 AI 化首頁與烈酒館藏首頁文案
+- [x] **Step 3**：去 AI 化清酒、調酒與葡萄酒總覽頁文案
+- [x] **Step 4**：去 AI 化紅酒三大工具頁導言與葡萄頁樣式對齊
+- [x] **Step 5**：去 AI 化商務餐桌話術與紅酒資料集
+- [x] **Step 6**：去 AI 化互動元件文案與紅酒／烈酒／調酒正文筆記
+- [x] **Step 7**：建立離線 AI 腔調品管測試並完成靜態總檢與遠端推送

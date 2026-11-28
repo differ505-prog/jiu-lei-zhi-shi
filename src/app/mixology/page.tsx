@@ -10,7 +10,7 @@ export default async function MixologyPage() {
       <CategoryHero
         eyebrow="調酒實驗室"
         title="調酒實驗室"
-        description="整理經典配方、器材需求與手法技巧，讓每一篇調酒筆記都能直接回到操作台上複現與修正。"
+        description="記錄比例、器材、冰塊融水與出杯節奏，照著做就能調出穩定風味。"
         hint="技巧、平衡與出杯"
         tone="slate"
       />

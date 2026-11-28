@@ -31,7 +31,7 @@ export default async function WinePickerPage() {
         tone="wine"
         eyebrow="SUPERMARKET SHELF PICKER"
         title="3 步超市貨架選酒器"
-        description="走進全聯、家樂福或好市多，貨架上一整排紅酒，多數人只認得「Cabernet」三個字。這支選酒器用三個問題——今天配什麼菜、在哪個通路買、想要什麼口感——10 秒內告訴你該看酒標上的哪幾個字、該避開哪些雷，以及怎麼用 Vivino 驗明正身。"
+        description="走進全聯、家樂福或好市多，貨架上一整排紅酒，多數人只認得「Cabernet」三個字。回答三個問題就能挑：今天配什麼菜、預算多少、想要什麼口感。選完直接告訴你酒標上該看哪幾個字、該避開哪些雷，還有怎麼用 Vivino 驗明正身。"
         hint="10 秒單手挑酒、酒標關鍵字、預算避雷"
       />
 

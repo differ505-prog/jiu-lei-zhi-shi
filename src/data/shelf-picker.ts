@@ -147,7 +147,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "風乾葡萄法把糖分與風味濃縮，酒體飽滿、尾韻帶微甜，單寧因熟成而圓潤，幾乎不會在聚餐中讓任何人皺眉。",
     tableScript:
-      "這支是南義的風乾葡萄法，果香很集中、帶一點微甜，配滷燉或紅燒肉會很合，單寧也不會咬口。",
+      "配今天的滷燉或紅燒肉，南義這種風乾葡萄法最穩。果香集中、帶一點微甜，單寧也不咬口。",
     servingTemp: "15–17°C",
     decantingTip: "開瓶先醒 15–20 分鐘讓果香打開，糖感較高時可稍降溫度。",
     wsetHook:
@@ -168,7 +168,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "智利 Central Valley 的 Cabernet Sauvignon 果味飽滿、酸度穩定，在這個價位帶能提供撐得住牛排的結構，CP 值高。",
     tableScript:
-      "這支智利 Cabernet 有黑醋栗與雪松的香氣，結構夠撐牛排，價格又不會讓人壓力太大。",
+      "牛排上桌選智利 Cabernet 就對了，黑醋栗跟雪松的香氣夠撐肉，價錢也不會讓人壓力太大。",
     servingTemp: "16–18°C",
     decantingTip: "醒 30 分鐘，年輕酒款需要時間讓單寧鬆開。",
     wsetHook:
@@ -189,7 +189,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Merlot 單寧較柔、熟果甜感明顯，是最不容易踩雷的安全牌；同一支也能搭烤雞、燉肉與起司。",
     tableScript:
-      "這支 Merlot 圓潤好入口、單寧柔，桌上不愛喝澀的人也能喝，配起司也很穩。",
+      "怕澀的話先從 Merlot 喝起，圓潤好入口、單寧柔，桌上不喝重單寧的人也能跟，配起司也穩。",
     servingTemp: "15–16°C",
     decantingTip: "不需長醒，開瓶即飲可保留最飽滿的熟果香。",
     wsetHook:
@@ -210,7 +210,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "澳洲 Shiraz 果味甜美、酒精度高、黑胡椒與煙燻調強烈，烤肉與重口味桌菜都壓得住。",
     tableScript:
-      "這支澳洲 Shiraz 帶黑胡椒與煙燻調，甜度也夠，配炭烤跟台式熱炒都很穩。",
+      "炭烤跟台式熱炒都推澳洲 Shiraz，黑胡椒與煙燻調明顯，甜度也夠，很少人會踩雷。",
     servingTemp: "16–18°C",
     decantingTip: "醒 30–45 分鐘，讓甜熟果香與厚單寧分開。",
     wsetHook:
@@ -235,7 +235,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Mendoza Malbec 果味濃郁帶黑莓與可可，單寧中等偏柔，是這個價位帶最容易讓人滿意的「有感」紅酒。",
     tableScript:
-      "這支 Malbec 果味很集中、有可可與黑莓感，單寧又不會太硬，配牛排很穩。",
+      "Malbec 這類果味集中，有可可跟黑莓感，單寧又不會太硬，配牛排很穩。",
     servingTemp: "16–17°C",
     decantingTip: "醒 20–30 分鐘即可，甜熟果香需要一點時間展開。",
     wsetHook:
@@ -256,7 +256,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Rioja 的 Crianza 與 Reserva 帶有皮革、香草與成熟紅果，酸度中等，是台灣超市最容易辨識價位的西班牙酒款。",
     tableScript:
-      "這支 Rioja 喝起來有紅果與一點香草皮革調，是西班牙酒裡最好入門的價位帶。",
+      "西班牙酒想找好入門的價位帶，Rioja 會是個安全答案，紅果加一點香草皮革調。",
     servingTemp: "16–17°C",
     decantingTip: "Crianza 醒 20 分鐘；Reserva 可醒 30 分鐘讓香草與皮革調展開。",
     wsetHook:
@@ -277,7 +277,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Grenache 高酒精度、甜熟紅果加白胡椒，單寧溫和，是最不需要學就能在貨架上認出來的品種之一。",
     tableScript:
-      "這支 Grenache 甜熟果香很明顯、帶一點白胡椒，配中菜與燉肉都不會出錯。",
+      "桌上有中菜或燉肉就選 Grenache，甜熟果香明顯、帶一點白胡椒，配什麼都不太會出錯。",
     servingTemp: "15–17°C",
     decantingTip: "醒 15–20 分鐘即可，避免過度氧化讓甜果香變平。",
     wsetHook:
@@ -304,7 +304,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Chianti Classico 高酸、單寧適中，酸櫻桃與番茄葉的香氣線條俐落，是義大利酒裡最好搭餐桌又不失個性的選擇。",
     tableScript:
-      "這支 Chianti Classico 酸度漂亮、有番茄葉與乾草本的香氣，配番茄與起司都很俐落。",
+      "Chianti Classico 走的是俐落路線，酸度漂亮、有番茄葉與乾草本香氣，配番茄與起司都很合。",
     servingTemp: "15–16°C",
     decantingTip: "年輕 Chianti 醒 20–30 分鐘；Riserva 版本可醒更久。",
     wsetHook:
@@ -325,7 +325,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Pinot Noir 單寧低、香氣細緻，起司與鹹點是它的主場；但要避開價格低廉、產區不明的調合型 Pinot Noir。",
     tableScript:
-      "這支 Pinot Noir 聞起來很細緻、單寧也輕，起司拼盤配它最舒服。",
+      "起司拼盤配 Pinot Noir 最舒服，香氣細緻、單寧也輕，入口幾乎沒負擔。",
     servingTemp: "14–16°C",
     decantingTip: "不需久醒，開瓶後在杯中慢慢醒開即可，過度醒酒會讓香氣變平。",
     wsetHook:
@@ -359,7 +359,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "正式宴席需要骨架與名產區撐場：波爾多左岸的 Cabernet Sauvignon 高單寧高酸，瓶陳後的雪松與皮革調最見實力。",
     tableScript:
-      "這支是波爾多左岸的 Cabernet，結構厚、帶雪松與菸草調，是正式場合最穩的排場選擇。",
+      "正式場合要排場，波爾多左岸的 Cabernet 最穩，結構厚、帶雪松與菸草調。",
     servingTemp: "17–18°C",
     decantingTip: "醒 60 分鐘以上，年份酒的話可更久，讓單寧與香氣完全展開。",
     wsetHook:
@@ -388,7 +388,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Gran Reserva 經過更長的橡木桶與瓶陳，香草、椰香與成熟紅果都已發展出來，是送禮與正式聚餐的安全牌。",
     tableScript:
-      "這支是 Gran Reserva，橡木桶的香草和成熟紅果都很清楚，拿來送禮或正式聚餐都不失禮。",
+      "Gran Reserva 送禮或正式聚餐都不會失禮，橡木桶的香草跟成熟紅果都很清楚。",
     servingTemp: "17–18°C",
     decantingTip: "醒 60 分鐘以上，讓長陳年的香草與皮革調完全展開。",
     wsetHook:
@@ -414,7 +414,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Barolo 高酸高單寧，年輕時緊澀卻香氣細緻，是送禮最有分量、也需要最多耐心的一種選擇。",
     tableScript:
-      "這支 Barolo 需要耐心，醒開後會有玫瑰與土壤的香氣，是今天這桌最有分量的一瓶。",
+      "今天這桌要最有分量的一瓶，Barolo 需要耐心，醒開後會有玫瑰與土壤的香氣。",
     servingTemp: "17–18°C",
     decantingTip: "年輕 Barolo 建議醒 60–90 分鐘讓緊密單寧鬆開；10 年以上老年份只需輕柔過濾酒渣、短時間醒酒即可。",
     wsetHook:
@@ -440,7 +440,7 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     whyItWorks:
       "Châteauneuf-du-Pape 以 Grenache 為主、法定的多種輔助品種混釀，飽滿紅果加白胡椒，是法國產區中最有辨識度的紅酒之一。",
     tableScript:
-      "這支 Châteauneuf-du-Pape 是法國南隆河的名產區，紅果飽滿帶白胡椒，香氣非常好認。",
+      "法國南隆河的名產區 Châteauneuf-du-Pape 很好認，紅果飽滿帶白胡椒。",
     servingTemp: "16–18°C",
     decantingTip: "醒 45–60 分鐘，讓厚實酒體與胡椒香氣展開。",
     wsetHook:
