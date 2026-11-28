@@ -79,7 +79,7 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
       </section>
 
       {note.cover_image ? (
-        <section className="grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:items-start">
+        <section className="grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start">
           <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-lg border border-stone-200/10 bg-[#13151a] sm:max-w-[280px]">
             <Image
               src={note.cover_image}
@@ -91,31 +91,11 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
             />
           </div>
 
-          {/* 酒款速覽卡：所有欄位皆由 note 動態生成，
-              未來新增任何帶封面的酒款筆記都能自然套用。 */}
-          <dl className="grid gap-px overflow-hidden rounded-xl border border-stone-200/10 bg-stone-200/10 sm:grid-cols-2">
-            {[
-              { label: "產區", value: note.region },
-              { label: "國家", value: note.country },
-              { label: "年份", value: note.vintage },
-              { label: "品種", value: note.grape_variety.join("、") },
-              { label: "個人評分", value: note.my_rating },
-              { label: "酒體", value: note.body },
-            ].map((item) => (
-              <div key={item.label} className="bg-[#13151a] px-5 py-4">
-                <dt className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
-                  {item.label}
-                </dt>
-                <dd className="mt-1.5 font-mono tabular-nums text-sm leading-6 text-stone-100">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <ContentMetaGrid items={metaItems} />
         </section>
-      ) : null}
-
-      <ContentMetaGrid items={metaItems} />
+      ) : (
+        <ContentMetaGrid items={metaItems} />
+      )}
 
       <WineSatCard note={note} />
 
@@ -123,16 +103,6 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
         <p className="font-mono text-[11px] tracking-[0.24em] text-stone-500 uppercase">
           延伸閱讀
         </p>
-        <div className="space-y-2">
-          <h2 className="font-serif text-3xl tracking-[-0.01em] text-stone-100">
-            查看葡萄品種口感指南
-          </h2>
-          <p className="max-w-3xl text-sm leading-8 text-slate-300">
-            {isGuide
-              ? `這篇指南會反覆提到 ${note.grape_variety.join("、")} 等不同風格的評分差異。若你想把分數背後的口感邏輯讀得更紮實，可以直接回到葡萄指南對照。`
-              : `這款酒以 ${note.grape_variety.join("、")} 為主軸。若你想進一步理解這些葡萄通常帶來的酸度、酒體、香氣方向與搭餐方式，可以直接回到葡萄指南對照。`}
-          </p>
-        </div>
 
         <div className="flex flex-wrap gap-2">
           <Link

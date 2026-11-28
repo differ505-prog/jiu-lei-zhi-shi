@@ -79,7 +79,18 @@
 
 ---
 
-## 7. 可複用元件
+## 7. 減法設計守則（Subtractive Minimalism）
+
+參考 `impeccable`（distill / quieter）、`taste-skill`（minimalist-ui）、`minimal-design-system-skill`。以下四條為硬性鐵律：
+
+1. **單一資訊全頁只出現一次**：同一個數字、同一句結論、同一組欄位不得在畫面上重複出現。區塊之間若重複，刪掉較弱的那一個。
+2. **禁止低篇數硬湊統計儀表板**：文章數、分類數少於 6 個時，一律不湊「N 篇文章 / M 個分類 / K 篇筆記」四格數字方塊。把數字併入區塊標題即可。
+3. **禁止在工具頁先寫兩遍操作說明**：可互動工具（選酒器、WSET 測驗、指令盤）的操作邏輯由元件本身與選項副標表達，頁面不另立教學段重述。
+4. **不必要就省略 `SectionHeading.description`**：`SectionHeading` 與 `CategoryHero` 的 `description` 皆為可選prop。區塊標題本身已能說明內容時，傳入 `undefined` 讓它回歸「一行眉標＋襯線主標＋1px 底線」的極簡樣貌。
+
+---
+
+## 8. 可複用元件
 
 `CategoryHero`、`SectionHeading`、`Tag`、`ContentMetaGrid`、`DrinkCard`、`CommandSearch`。
 新增頁面一律優先複用既有元件，不得另建同類卡片。

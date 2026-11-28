@@ -10,33 +10,6 @@ export default async function WinesPage() {
   const featuredWine = wines[0];
   const featuredIsGuide = featuredWine?.type === "Guide";
 
-  const redCount = wines.filter((note) => note.type === "Red").length;
-  const guideCount = wines.filter((note) => note.type === "Guide").length;
-  const wineToolCount = 3;
-
-  const cellarStats = [
-    {
-      label: "收錄篇數",
-      value: String(wines.length).padStart(2, "0"),
-      description: "紅酒、白酒、氣泡酒與選酒指南並存的完整清單。",
-    },
-    {
-      label: "紅酒篇數",
-      value: String(redCount).padStart(2, "0"),
-      description: "每一篇都帶產區、品種與酒體結構欄位。",
-    },
-    {
-      label: "紅酒工具",
-      value: String(wineToolCount).padStart(2, "0"),
-      description: "貨架選酒器、WSET 紅酒地圖與葡萄口感圖鑑。",
-    },
-    {
-      label: "指南篇數",
-      value: String(guideCount).padStart(2, "0"),
-      description: "看懂評分門檻與年份波動，買酒比較有底。",
-    },
-  ];
-
   const vivinoThresholds = [
     ["紅酒", "3.8+ / 500 評"],
     ["白酒", "3.6+ / 300 評"],
@@ -48,17 +21,13 @@ export default async function WinesPage() {
       <CategoryHero
         eyebrow="葡萄酒酒窖"
         title="葡萄酒窖"
-        description="年份、國家、產區、葡萄品種與酒體結構，每瓶酒都寫清楚了，好比較也好回頭查。"
+        description="收錄品飲筆記、超市選酒工具與 WSET 紅酒整理。"
         hint="年份、國家、酒體結構"
         tone="wine"
       />
 
       <section className="space-y-6">
-        <SectionHeading
-          eyebrow="Wine Knowledge"
-          title="三條路線，一個酒窖"
-          description="超市貨架前還在猶豫，先用選酒器 10 秒決定要喝哪瓶；飯局要點酒，走商務實戰地圖；想懂品種結構，看葡萄口感圖鑑。三條路線共用同一份品飲筆記。"
-        />
+        <SectionHeading eyebrow="Wine Knowledge" title="三條路線" />
 
         <div className="grid gap-4 md:grid-cols-3">
           <Link
@@ -159,51 +128,33 @@ export default async function WinesPage() {
             </div>
           </div>
 
-          <div className="space-y-5">
-            <dl className="grid gap-px overflow-hidden rounded-xl border border-stone-200/10 bg-stone-200/10 sm:grid-cols-2">
-              {cellarStats.map((item) => (
-                <div key={item.label} className="bg-[#13151a] px-5 py-4">
-                  <dt className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1.5 font-mono text-2xl tabular-nums text-stone-100">
-                    {item.value}
-                  </dd>
-                  <dd className="mt-1.5 text-xs leading-6 text-stone-500">
-                    {item.description}
+          <div className="overflow-hidden rounded-xl border border-stone-200/10 bg-[#111318]">
+            <div className="border-b border-stone-200/10 px-5 py-3">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
+                Vivino 紅白酒黃金門檻
+              </p>
+            </div>
+            <dl className="divide-y divide-stone-200/10">
+              {vivinoThresholds.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex items-center justify-between px-5 py-4"
+                >
+                  <dt className="text-sm text-stone-400">{label}</dt>
+                  <dd className="font-mono tabular-nums text-stone-100">
+                    {value}
                   </dd>
                 </div>
               ))}
             </dl>
-
-            <div className="overflow-hidden rounded-xl border border-stone-200/10 bg-[#111318]">
-              <div className="border-b border-stone-200/10 px-5 py-3">
-                <p className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
-                  Vivino 紅白酒黃金門檻
-                </p>
-              </div>
-              <dl className="divide-y divide-stone-200/10">
-                {vivinoThresholds.map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="flex items-center justify-between px-5 py-4"
-                  >
-                    <dt className="text-sm text-stone-400">{label}</dt>
-                    <dd className="font-mono tabular-nums text-stone-100">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="border-t border-stone-200/10 px-5 py-3">
-                <Link
-                  href="/wines/vivino-selection-golden-thresholds"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-amber-200 transition duration-150 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
-                >
-                  查看門檻完整說明
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+            <div className="border-t border-stone-200/10 px-5 py-3">
+              <Link
+                href="/wines/vivino-selection-golden-thresholds"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-amber-200 transition duration-150 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
+                查看門檻完整說明
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </section>

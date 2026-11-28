@@ -45,8 +45,7 @@ export function HomeHero() {
           </h1>
 
           <p className="max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">
-            自己喝過的紀錄。產區、品種、風味與踩過的雷都寫下來，
-            順手做成幾個好用的工具：超市買酒、飯局點酒、葡萄基礎。
+            收錄烈酒、葡萄酒、清酒與調酒筆記，附超市選酒與餐桌速查工具。
           </p>
 
           <div className="flex flex-wrap gap-3">

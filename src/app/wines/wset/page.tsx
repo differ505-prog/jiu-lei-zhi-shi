@@ -5,7 +5,6 @@ import { ArrowRight, BookOpen, Grape, MapPin } from "lucide-react";
 
 import { CategoryHero } from "@/components/category-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { Tag } from "@/components/tag";
 import { WsetDualExplorer } from "@/components/wset-dual-explorer";
 import { WsetFlashcardDeck } from "@/components/wset-flashcard-deck";
 import { getGroupedGrapeVarieties } from "@/data/grape-varieties";
@@ -79,17 +78,13 @@ export default async function WsetRedWinePage() {
       <CategoryHero
         eyebrow="WSET RED WINE × BUSINESS"
         title="紅酒商務實戰 × WSET 修煉地圖"
-        description="飯局上怎麼點、怎麼說，跟 WSET L2 考照為什麼這樣答，兩件事一次看。產區因果、釀造機制與 SAT 結構都收在裡面。"
+        description="飯局點酒、侍酒禮儀與 WSET SAT 考點連動。"
         hint="飯局點酒、一句話術、SAT 考點連動"
         tone="wine"
       />
 
       <section className="space-y-6">
-        <SectionHeading
-          eyebrow="Progress Dashboard"
-          title="你的紅酒修煉進度"
-          description="記過的紅酒會自動點亮對應的產區群與工藝卡，看得進度到哪了。"
-        />
+        <SectionHeading eyebrow="Progress Dashboard" title="你的紅酒修煉進度" />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {dashboardStats.map((stat) => (
@@ -117,14 +112,6 @@ export default async function WsetRedWinePage() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Tag tone="wine">{businessScenarios.length} 種商務場景</Tag>
-          <Tag tone="amber">{sommelierEtiquetteSteps.length} 步侍酒禮儀</Tag>
-          <Tag tone="wine">{wsetRedRegions.length} 大產區群</Tag>
-          <Tag tone="amber">{wsetWinemakingTopics.length} 大釀造工藝</Tag>
-          <Tag tone="slate">{wsetRedFlashcards.length} 題複習卡</Tag>
         </div>
 
         {progress.totalRedNotes === 0 ? (

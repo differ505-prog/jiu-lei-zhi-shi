@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 
 import { CategoryHero } from "@/components/category-hero";
-import { SectionHeading } from "@/components/section-heading";
 import { ShelfWinePicker } from "@/components/shelf-wine-picker";
 import { getAllWines } from "@/lib/mdx";
 
@@ -31,17 +30,10 @@ export default async function WinePickerPage() {
         tone="wine"
         eyebrow="SUPERMARKET SHELF PICKER"
         title="3 步超市貨架選酒器"
-        description="走進全聯、家樂福或好市多，貨架上一整排紅酒，多數人只認得「Cabernet」三個字。回答三個問題就能挑：今天配什麼菜、預算多少、想要什麼口感。選完直接告訴你酒標上該看哪幾個字、該避開哪些雷，還有怎麼用 Vivino 驗明正身。"
-        hint="10 秒單手挑酒、酒標關鍵字、預算避雷"
+        description="依餐點、預算與口感挑酒，直接給酒標關鍵字與避雷清單。"
       />
 
       <section className="space-y-6">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="點三下，馬上出答案"
-          description="不需要送出鈕，每選一步結果就即時更新。預設就站在「全聯日常」的情境，點下去就能直接看到最常見的答案。"
-        />
-
         <ShelfWinePicker wines={wines} wineTitlesBySlug={wineTitlesBySlug} />
       </section>
 

@@ -148,12 +148,7 @@ export function ShelfWinePicker({
 
       {/* 三個步驟選擇區 */}
       <div className="space-y-6">
-        <StepGroup
-          step="1"
-          title="今天要配什麼菜？"
-          hint="先選場景，後面的預算與口感都會跟著換。"
-          columns={4}
-        >
+        <StepGroup step="1" title="今天要配什麼菜？" columns={4}>
           {shelfOccasionOptions.map((option) => (
             <OptionButton
               key={option.id}
@@ -164,11 +159,7 @@ export function ShelfWinePicker({
           ))}
         </StepGroup>
 
-        <StepGroup
-          step="2"
-          title="今天在什麼通路買？"
-          hint="不同價位該看的酒標分級不一樣，雷也不同。"
-        >
+        <StepGroup step="2" title="今天在什麼通路買？">
           {shelfBudgetOptions.map((option) => (
             <OptionButton
               key={option.id}
@@ -179,11 +170,7 @@ export function ShelfWinePicker({
           ))}
         </StepGroup>
 
-        <StepGroup
-          step="3"
-          title="你想要什麼口感？"
-          hint="這題決定單寧與果香的比重。"
-        >
+        <StepGroup step="3" title="你想要什麼口感？">
           {shelfPalateOptions.map((option) => (
             <OptionButton
               key={option.id}
@@ -348,7 +335,7 @@ function StepGroup({
 }: {
   step: string;
   title: string;
-  hint: string;
+  hint?: string;
   columns?: 3 | 4;
   children: React.ReactNode;
 }) {
@@ -365,7 +352,9 @@ function StepGroup({
           </span>
           <h3 className="font-serif text-xl text-stone-100">{title}</h3>
         </div>
-        <p className="text-sm leading-7 text-slate-400">{hint}</p>
+        {hint ? (
+          <p className="text-sm leading-7 text-slate-400">{hint}</p>
+        ) : null}
       </div>
       {/* 欄數依選項數量決定，避免 3 個選項排 4 欄時右側留下空洞。 */}
       <div

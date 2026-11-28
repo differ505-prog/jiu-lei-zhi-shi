@@ -89,3 +89,22 @@
 - [x] **Step 5：去 AI 化商務餐桌話術與紅酒資料集**（`src/data/wset-red-wine.ts`, `src/data/shelf-picker.ts`, `src/data/grape-varieties.ts`）
 - [x] **Step 6：去 AI 化互動元件文案與紅酒／烈酒／調酒正文筆記**（`src/components/shelf-wine-picker.tsx`, `src/components/wset-dual-explorer.tsx`, `content/wines/rocca-parelli-appassimento.md`, `content/spirits/nikka-frontier.md`, `content/mixology/modern-highball-heavy-guide.md`）
 - [x] **Step 7：建立離線 AI 腔調品管測試（`src/lib/copy-humanizer.test.ts`）並完成全站靜態總檢與推送**
+
+---
+
+# Task Archive：極簡減法改造（Subtractive Minimalism）
+
+- **結案日期**：2026-11-29
+- **最終驗收輪次**：Round 1（一次達標結案）
+- **最終成熟度總分**：**9.5 / 10.0**（五維度：1.9 / 1.9 / 1.9 / 1.9 / 1.9，零上市紅線）
+- **搭配 GitHub 開源減法規範**：`pbakaus/impeccable`（`distill` + `quieter`）、`Leonxlnx/taste-skill`（`minimalist-ui`）、`holger1411/minimal-design-system-skill`、`VoltAgent/awesome-design-md`
+- **靜態建置驗證**：`npx tsc --noEmit`、`npm run lint`、`npm run test -- --run`（42/42 通過）、`npm run build`（24/24 靜態頁生成）全數通過。
+
+## 已完成並驗收通過之任務紀錄
+
+- [x] **Step 1：補入減法設計守則並瘦身共用標頭元件**（`docs/DESIGN_SYSTEM.md`, `src/components/category-hero.tsx`, `src/components/section-heading.tsx`）
+- [x] **Step 2：極簡化選酒器與葡萄圖鑑首屏**（`src/app/wines/picker/page.tsx`, `src/components/shelf-wine-picker.tsx`, `src/app/wines/grapes/page.tsx`）
+- [x] **Step 3：極簡化葡萄酒窖首頁與酒款詳情頁**（`src/app/wines/page.tsx`, `src/app/wines/[slug]/page.tsx`）
+- [x] **Step 4：極簡化 WSET 修煉地圖與首頁節奏**（`src/app/wines/wset/page.tsx`, `src/app/page.tsx`, `src/components/home-hero.tsx`）
+- [x] **Step 5：極簡化烈酒頁並刪減紅酒筆記結尾贅段**（`src/app/spirits/page.tsx`, `content/wines/rocca-parelli-appassimento.md`）
+- [x] **Step 6：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**

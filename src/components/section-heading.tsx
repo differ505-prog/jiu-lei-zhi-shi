@@ -1,7 +1,7 @@
 interface SectionHeadingProps {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
 }
 
 export function SectionHeading({
@@ -18,9 +18,11 @@ export function SectionHeading({
         <h2 className="font-serif text-3xl tracking-[-0.01em] text-stone-100 sm:text-4xl">
           {title}
         </h2>
-        <p className="max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
-          {description}
-        </p>
+        {description ? (
+          <p className="max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
+            {description}
+          </p>
+        ) : null}
       </div>
     </div>
   );

@@ -1,12 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
-
 import { Tag } from "@/components/tag";
 
 interface CategoryHeroProps {
   eyebrow: string;
   title: string;
-  description: string;
-  hint: string;
+  description?: string;
+  hint?: string;
   tone?: "amber" | "wine" | "rice" | "slate";
 }
 
@@ -24,29 +22,35 @@ export function CategoryHero({
   hint,
   tone = "amber",
 }: CategoryHeroProps) {
+  const hasHint = Boolean(hint);
+
   return (
-    <section className="border-b border-stone-200/12 pb-8">
+    <section className="border-b border-stone-200/12 pb-6">
       <div className={`h-px w-16 ${accentMap[tone]}`} />
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
-        <div className="space-y-5">
+      <div
+        className={`mt-4 grid gap-6 ${
+          hasHint ? "lg:grid-cols-[1.35fr_0.65fr] lg:gap-12" : ""
+        }`}
+      >
+        <div className="space-y-4">
           <Tag tone={tone}>{eyebrow}</Tag>
           <h1 className="max-w-3xl font-serif text-4xl leading-[1.15] tracking-[-0.01em] text-stone-100 sm:text-5xl">
             {title}
           </h1>
-          <p className="max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">
-            {description}
-          </p>
+          {description ? (
+            <p className="max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">
+              {description}
+            </p>
+          ) : null}
         </div>
 
-        <div className="flex items-end border-t border-stone-200/10 pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-          <p className="font-mono text-[11px] leading-6 tracking-[0.18em] text-stone-500 uppercase">
-            {hint}
-          </p>
-        </div>
-      </div>
-      <div className="mt-8 flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-stone-600">
-        <ArrowUpRight className="h-3.5 w-3.5" />
-        <span>Amber Archive</span>
+        {hasHint ? (
+          <div className="flex items-end border-t border-stone-200/10 pt-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+            <p className="font-mono text-[11px] leading-6 tracking-[0.18em] text-stone-500 uppercase">
+              {hint}
+            </p>
+          </div>
+        ) : null}
       </div>
     </section>
   );
