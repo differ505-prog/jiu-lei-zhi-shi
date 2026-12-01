@@ -165,11 +165,21 @@ describe("computeWsetRedProgress", () => {
       .map(([id]) => id);
 
     expect(unlockedRegions).toEqual(["rioja-and-southern-italy"]);
-    expect(progress.unlockedRegionIds["tuscany-and-piedmont"]).toBeUndefined();
-    expect(progress.unlockedRegionIds["bordeaux-left-bank"]).toBeUndefined();
-    expect(progress.unlockedRegionIds["bordeaux-right-bank"]).toBeUndefined();
-    expect(progress.unlockedRegionIds["burgundy-pinot"]).toBeUndefined();
-    expect(progress.unlockedRegionIds["rhone-and-barossa"]).toBeUndefined();
+    expect(
+      progress.unlockedRegionIds["tuscany-and-piedmont"] ?? [],
+    ).not.toContain("rocca-parelli-appassimento");
+    expect(
+      progress.unlockedRegionIds["bordeaux-left-bank"] ?? [],
+    ).not.toContain("rocca-parelli-appassimento");
+    expect(
+      progress.unlockedRegionIds["bordeaux-right-bank"] ?? [],
+    ).not.toContain("rocca-parelli-appassimento");
+    expect(progress.unlockedRegionIds["burgundy-pinot"] ?? []).not.toContain(
+      "rocca-parelli-appassimento",
+    );
+    expect(progress.unlockedRegionIds["rhone-and-barossa"] ?? []).not.toContain(
+      "rocca-parelli-appassimento",
+    );
   });
 
   it("only lights up the declared winemaking topic for the Appassimento note", async () => {
@@ -213,5 +223,34 @@ describe("computeWsetRedProgress", () => {
     expect(progress.unlockedGrapeSlugs).toEqual({});
     expect(progress.unlockedRegionIds).toEqual({});
     expect(progress.unlockedWinemakingIds).toEqual({});
+  });
+
+  it("unlocks Rioja, Rhône, and winemaking topics for the Costco evergreen wine notes", async () => {
+    const wines = await getAllWines();
+    const progress = computeWsetRedProgress(wines);
+
+    expect(progress.unlockedRegionIds["rioja-and-southern-italy"]).toContain(
+      "baron-de-ley-rioja-reserva",
+    );
+    expect(progress.unlockedGrapeSlugs["tempranillo"]).toContain(
+      "baron-de-ley-rioja-reserva",
+    );
+    expect(progress.unlockedWinemakingIds["oak-maturation"]).toContain(
+      "baron-de-ley-rioja-reserva",
+    );
+    expect(progress.unlockedWinemakingIds["bottle-ageing-labels"]).toContain(
+      "baron-de-ley-rioja-reserva",
+    );
+
+    expect(progress.unlockedRegionIds["rhone-and-barossa"]).toContain(
+      "kirkland-cotes-du-rhone-villages",
+    );
+    expect(progress.unlockedWinemakingIds["maceration-tannin"]).toContain(
+      "kirkland-cotes-du-rhone-villages",
+    );
+
+    expect(progress.unlockedWinemakingIds["oak-maturation"]).toContain(
+      "kirkland-mendoza-malbec",
+    );
   });
 });

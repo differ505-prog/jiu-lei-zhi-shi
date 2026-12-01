@@ -375,7 +375,7 @@ export const wsetWinemakingTopics: WsetWinemakingCard[] = [
     tableScript:
       "年份與產區等級都不錯，現在正處在它最好的階段，建議現在開、喝完不必再留。",
     examMechanism:
-      "紅酒多在裝瓶後才進入瓶陳階段，單寧與香氣需要時間整合（瓶陳可能長達數十年）。判讀酒標時應依序確認產區法規（appellation）、村莊／等級分類、年份與裝瓶年份，再對照適飲期。",
+      "紅酒多在裝瓶後才進入瓶陳階段，單寧與香氣需要時間整合。判讀酒標分級時切記法規差異：西班牙 Rioja Reserva 強制至少陳年 3 年（含至少 1 年橡木桶）；法國 Côtes du Rhône Villages 比基礎 Côtes du Rhône 有更高最低酒精度與更低產量限制；但波爾多或新世界酒標上的「Reserve」字樣並無統一法定陳年要求。",
     aromaImpact: ["瓶陳帶出皮革與菸草", "成熟水果香", "風乾香氣（陳年紅酒）"],
     matchKeywords: [
       "bottle ageing",
@@ -499,5 +499,23 @@ export const wsetRedFlashcards: WsetFlashcard[] = [
       "這是典型的軟木塞污染（TCA），果香會被壓悶；禮貌請侍酒師確認並直接更換新的一瓶，這正是商場試酒的真正目的。",
     examKeypoint:
       "TCA（2,4,6-Trichloroanisole）屬軟木塞缺陷，特徵是濕紙板、發霉地下室與果香沉悶；若是尖銳刺鼻的醋酸或指甲油味，則是揮發酸（VA）過高，兩者成因不同。",
+  },
+  {
+    id: "fc-13",
+    category: "釀造與 SAT",
+    prompt: "同樣在酒標上看到「Reserva」和「Reserve」，哪一個才真的代表有法定陳年？",
+    businessAnswer:
+      "西班牙 Rioja 的 Reserva 才受法規強制陳年（至少 3 年），買來請客品質比較穩；如果是智利、澳洲或一般波爾多寫著 Reserve，大多只是酒莊自己取的系列名稱。",
+    examKeypoint:
+      "DOCa Rioja Reserva 紅酒規定總陳年至少 36 個月（含至少 12 個月橡木桶熟陳）；波爾多 AOC 與多數新世界產區對 Reserve 並無法定陳年門檻。",
+  },
+  {
+    id: "fc-14",
+    category: "品種與產區",
+    prompt: "阿根廷緯度偏熱，為什麼 Salta 與 Mendoza 還能釀出酸度鮮明的紅酒？",
+    businessAnswer:
+      "因為葡萄園都在安地斯山脈高海拔（Salta 更超過 1,700 公尺），白天曬得熟、晚上氣溫驟降，果味濃郁卻不會喝起來膩口。",
+    examKeypoint:
+      "WSET 高海拔降溫原理：海拔越高氣溫越低且紫外線越強，葡萄發展出較厚果皮（高單寧、深色澤）同時在夜間保留蘋果酸與鮮明酸度，以 Malbec 最具代表性。",
   },
 ];

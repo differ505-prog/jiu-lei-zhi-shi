@@ -92,11 +92,11 @@ export const shelfBudgetRules: Record<ShelfBudgetId, ShelfBudgetRule> = {
     vivinoThreshold: "紅酒 3.8★ 以上・500 評以上",
     avoidList: [
       "低價法國勃根地 Pinot Noir（多為果香調合酒，缺乏產區分級依據）",
-      "無產區分級的便宜波爾多（無法從酒標判斷品質層級）",
-      "酒標完全沒寫葡萄品種的無名混釀",
+      "把法國波爾多或新世界酒標上的「Reserve」當成法定陳釀級（多半只是酒莊自訂行銷字）",
+      "酒標完全沒寫葡萄品種的無名混釀，或標示 Sweet Red 的低酒精甜氣泡紅酒（非傳統佐餐干紅）",
     ],
     shelfTip:
-      "這個價位帶挑有明確產區與品種標示的智利、阿根廷與南義酒款；若看到 Appassimento、Reserva 或 Crianza 字樣，代表有產區分級把關，通常比無名混釀穩定。",
+      "這個價位帶挑有明確產區與品種標示的智利、阿根廷、南非與南義酒款；看到西班牙 Reserva / Crianza 或南義 Appassimento 才有真實工藝或法規門檻。在好市多貨架價卡看到 * 或 + 號，代表售完不補貨的出清檔期，高評分款可優先拿。",
   },
   "hypermarket-dinner": {
     budgetId: "hypermarket-dinner",
@@ -105,11 +105,11 @@ export const shelfBudgetRules: Record<ShelfBudgetId, ShelfBudgetRule> = {
     vivinoThreshold: "紅酒 3.9★ 以上・800 評以上",
     avoidList: [
       "年份寫了但產區分類模糊、無法對照產區法規的紅酒",
-      "標示 Reserva 卻同時寫著極高酒精與過甜殘糖的混調產品",
-      "任何宣稱「法國 AOC」卻無可辨識產區名稱的平價酒",
+      "誤以為所有「Reserve」都經過法定桶陳（只有西班牙 Reserva 與義大利 Riserva 有強制陳年法規）",
+      "任何宣稱「法國 AOC」卻無具體村莊或子產區名稱的平價酒",
     ],
     shelfTip:
-      "鎖定酒標上寫有 Reserva、Crianza、Appassimento、Cru Bourgeois 或 Chianti Classico 的酒款，這些字代表有分級制度把關，品質下限相對可靠。",
+      "鎖定酒標上有西班牙 Reserva / Crianza、法國 Côtes du Rhône Villages、Appassimento、Cru Bourgeois 或 Chianti Classico 的酒款。若每天只想睡前喝一杯怕氧化，可挑 3L 真空內袋盒裝（BIB），開瓶後約可保鮮 30 天。",
   },
   "costco-business": {
     budgetId: "costco-business",
@@ -117,12 +117,12 @@ export const shelfBudgetRules: Record<ShelfBudgetId, ShelfBudgetRule> = {
     priceRange: "NT$800+",
     vivinoThreshold: "紅酒 4.0★ 以上・1,000 評以上",
     avoidList: [
-      "香檳或甜白酒以外的任何含糖量過高的「紅酒」標示產品",
+      "香檳或甜白酒以外的任何含糖量過高的「紅酒」標示產品（Piedmont Sweet Red 微甜氣泡屬甜點酒，不適合牛排正餐）",
       "年份與產區分級皆不清楚、僅靠品牌名氣的高價酒",
       "未標示年份與產區分級、僅靠厚重瓶身或金獎貼紙撐場的高價酒",
     ],
     shelfTip:
-      "這個價位帶可以直接看產區名：Napa Valley、Barossa Valley、Rioja Gran Reserva、Pauillac 或 Saint-Émilion、Châteauneuf-du-Pape、Barolo。若想買 Barolo，年輕年份一定要預留長時間醒酒。",
+      "這個價位帶可以直接看產區名：Napa Valley、Barossa Valley、Rioja Gran Reserva、Pauillac 或 Saint-Émilion、Châteauneuf-du-Pape、Barolo。買 Barolo 時年輕年份一定要預留長時間醒酒；好市多價卡有 * / + 記號代表 seasonal 出清，遇到知名產區值得先查年份與 Vivino 評分數。",
   },
 };
 
@@ -229,18 +229,18 @@ export const shelfPickerProfiles: ShelfPickerProfile[] = [
     budgets: ["px-mart-daily", "hypermarket-dinner"],
     palates: ["bold-structured", "soft-fruity", "crisp-food-friendly"],
     grapeName: "Malbec",
-    regionLabel: "Mendoza 阿根廷",
+    regionLabel: "Mendoza / Salta 阿根廷",
     country: "Argentina",
-    labelKeywords: ["Malbec", "Mendoza", "Reserva"],
+    labelKeywords: ["Malbec", "Mendoza", "Salta", "Calchaquí Valley"],
     whyItWorks:
-      "Mendoza Malbec 果味濃郁帶黑莓與可可，單寧中等偏柔，是這個價位帶最容易讓人滿意的「有感」紅酒。",
+      "Mendoza 與北部高海拔 Salta（1,700 公尺以上）的 Malbec 果味集中、帶黑莓與可可香，高海拔日夜溫差留住酸度，單寧中等偏柔，日常價位很容易買到飽滿好喝的一瓶。",
     tableScript:
       "Malbec 這類果味集中，有可可跟黑莓感，單寧又不會太硬，配牛排很穩。",
     servingTemp: "16–17°C",
     decantingTip: "醒 20–30 分鐘即可，甜熟果香需要一點時間展開。",
     wsetHook:
-      "WSET L2：Malbec 以高果味濃度與中等偏高單寧為主，是阿根廷 Mendoza 的代表品種，與波爾多右岸 Merlot 風格相近但更濃郁。",
-    matchRegions: ["mendoza", "malbec"],
+      "WSET L2：阿根廷是高海拔調節炎熱緯度的經典考題，Mendoza 靠安地斯山脈海拔與雪水灌溉，Salta（Calchaquí Valley）更達 1,700 公尺以上，日照強但夜溫低，造就深色厚皮、濃郁黑果與鮮明酸度。",
+    matchRegions: ["mendoza", "salta", "calchaqui", "malbec"],
     matchGrapes: ["malbec"],
   },
   {
