@@ -14,6 +14,10 @@ tags: ["西班牙紅酒", "Rioja", "Reserva", "橡木桶熟成", "好市多常�
 business_pitch: "西班牙 Rioja 法定珍藏級紅酒，至少經過三年桶陳與瓶陳，有成熟黑櫻桃配香草與皮革調，配烤羊排或伊比利豬相當得體。"
 occasion:
   ["西餐牛排與紅肉應酬", "正式商務宴席", "展現內行品味與話題感"]
+purchase_records:
+  - channel: "好市多"
+    price: 379
+    date: "2026-11-20"
 wset:
   level: "L2"
   region_id: "rioja-and-southern-italy"

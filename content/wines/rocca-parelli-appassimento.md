@@ -16,6 +16,10 @@ cover_image_alt: "Rocca Parelli Appassimento 酒瓶形象圖"
 business_pitch: "南義普利亞的風乾葡萄法（Appassimento），果香集中、單寧圓潤帶微甜，配紅肉或醬燒中菜都很合。"
 occasion:
   ["怕澀客戶安全牌", "中菜滷燉桌菜", "高 CP 值日常聚餐"]
+purchase_records:
+  - channel: "量販通路"
+    price: 399
+    date: "2026-07-03"
 wset:
   level: "L2"
   region_id: "rioja-and-southern-italy"

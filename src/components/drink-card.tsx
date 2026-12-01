@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { Tag } from "@/components/tag";
+import { getLatestWinePurchase } from "@/lib/wine-catalog";
 import type { MixologyNote, SakeNote, SpiritNote, WineNote } from "@/types/content";
 
 type DrinkCardProps =
@@ -14,6 +15,8 @@ type DrinkCardProps =
   | {
       kind: "wines";
       note: WineNote;
+      /** 目前篩選中的通路；指定後卡片只顯示該通路的價格紀錄。 */
+      activeChannel?: string;
     }
   | {
       kind: "sakes";
@@ -48,6 +51,11 @@ interface CardConfig {
     value: string;
   }>;
   tags: string[];
+  /** 酒款卡上的評分與通路價摘要，任一項皆可能缺席。 */
+  priceLine?: {
+    rating?: string;
+    price?: string;
+  };
   media?:
     | {
         kind: "image";
@@ -124,6 +132,21 @@ export function DrinkCard(props: DrinkCardProps) {
           <p className="text-sm leading-7 text-slate-300">{config.subline}</p>
         </div>
 
+        {config.priceLine?.rating || config.priceLine?.price ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-stone-200/10 py-2.5">
+            {config.priceLine.rating ? (
+              <span className="font-mono text-sm tabular-nums text-amber-200">
+                {config.priceLine.rating}
+              </span>
+            ) : null}
+            {config.priceLine.price ? (
+              <span className="font-mono text-sm tabular-nums text-stone-300">
+                {config.priceLine.price}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+
         <dl className="grid gap-px overflow-hidden rounded-lg border border-stone-200/10 bg-stone-200/10 sm:grid-cols-2">
           {config.meta.map((item) => (
             <div
@@ -185,6 +208,9 @@ function buildCardContent(props: DrinkCardProps): CardConfig {
           ? { label: "範圍", value: props.note.country }
           : { label: "國家", value: props.note.country },
       ],
+      priceLine: isGuide
+        ? undefined
+        : buildWinePriceLine(props.note, props.activeChannel),
       tags: isGuide
         ? props.note.flavor_profile.slice(0, 3)
         : props.note.grape_variety.slice(0, 3),
@@ -233,4 +259,30 @@ function buildCardContent(props: DrinkCardProps): CardConfig {
     ],
     tags: props.note.tags.slice(0, 3),
   };
+}
+
+/**
+ * 組出酒款卡上的評分與通路價摘要。
+ *
+ * 價格必須取「同一筆紀錄」的通路與價位，不可混用不同通路的資料，
+ * 否則會出現「酒專 NT$1150」配上「好市多」這種張冠李戴的標示。
+ * 沒有價格紀錄時仍保留評分，只省略價格欄位。
+ */
+function buildWinePriceLine(
+  note: WineNote,
+  activeChannel?: string,
+): { rating?: string; price?: string } | undefined {
+  const purchase = getLatestWinePurchase(note, activeChannel);
+
+  const priceText = purchase
+    ? `${purchase.channel} NT$${purchase.price.toLocaleString("en-US")}`
+    : undefined;
+
+  const ratingText = note.my_rating ? `評分 ${note.my_rating}` : undefined;
+
+  if (!ratingText && !priceText) {
+    return undefined;
+  }
+
+  return { rating: ratingText, price: priceText };
 }

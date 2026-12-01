@@ -33,6 +33,10 @@ interface WsetDualExplorerProps {
   winemakingTopics: WsetWinemakingCard[];
   progress: WsetProgressSummary;
   wineTitlesBySlug: Record<string, string>;
+  /** 各產區群對應的酒窖通路篩選入口，點擊後直接跳到對應酒款。 */
+  cellarRegionHrefs?: Record<string, string>;
+  /** 通路篩選入口，例如 `{ "好市多": "/wines?channel=好市多" }`。 */
+  cellarChannelHrefs?: Record<string, string>;
 }
 
 type ExplorerMode = "business" | "exam";
@@ -44,6 +48,8 @@ export function WsetDualExplorer({
   winemakingTopics,
   progress,
   wineTitlesBySlug,
+  cellarRegionHrefs = {},
+  cellarChannelHrefs = {},
 }: WsetDualExplorerProps) {
   const [activeScenarioId, setActiveScenarioId] = useState(
     scenarios[0]?.id ?? "",
@@ -60,6 +66,11 @@ export function WsetDualExplorer({
   const unlockedWinemakingCount = Object.keys(
     progress.unlockedWinemakingIds,
   ).length;
+
+  // 酒窖的通路入口只列出「真的有價格紀錄」的通路，避免點進去空蕩蕩。
+  const channelEntries = Object.entries(cellarChannelHrefs).map(
+    ([label, href]) => ({ label: `${label}通路酒款`, href }),
+  );
 
   // 複製狀態需在 2 秒後自動復原，避免按鈕文字長時間停在「已複製」。
   useEffect(() => {
@@ -225,6 +236,26 @@ export function WsetDualExplorer({
                   {activeScenario.avoidNote}
                 </p>
               </div>
+
+              {channelEntries.length ? (
+                <div className="space-y-3 border-t border-stone-200/10 pt-5">
+                  <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">
+                    照這場景去酒窖挑
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {channelEntries.map((entry) => (
+                      <Link
+                        key={entry.label}
+                        href={entry.href}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-stone-200/15 bg-[#181b21] px-4 py-2 text-sm text-stone-200 transition duration-150 hover:border-stone-200/35 hover:text-stone-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                      >
+                        {entry.label}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <div className="space-y-4">
@@ -325,6 +356,7 @@ export function WsetDualExplorer({
                     mode={mode}
                     unlockedSlugs={unlocked}
                     wineTitlesBySlug={wineTitlesBySlug}
+                    cellarHref={cellarRegionHrefs[region.id]}
                   />
                 );
               })}
@@ -448,11 +480,13 @@ function RegionCard({
   mode,
   unlockedSlugs,
   wineTitlesBySlug,
+  cellarHref,
 }: {
   region: WsetRedRegionCard;
   mode: ExplorerMode;
   unlockedSlugs: string[];
   wineTitlesBySlug: Record<string, string>;
+  cellarHref?: string;
 }) {
   const isBusiness = mode === "business";
 
@@ -539,6 +573,17 @@ function RegionCard({
           </div>
         </div>
       )}
+
+      {/* 產區入口在兩種視角下都顯示，WSET 考點模式也能直接回到對應酒款。 */}
+      {cellarHref ? (
+        <Link
+          href={cellarHref}
+          className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-stone-200/20 text-sm text-stone-200 transition duration-150 hover:border-stone-200/45 hover:text-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+        >
+          在酒窖查看這個產區群的酒款
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      ) : null}
 
       {unlockedSlugs.length ? (
         <div className="space-y-2 border-t border-white/8 pt-4">

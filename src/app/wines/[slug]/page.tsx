@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 import { ArrowRight } from "lucide-react";
 
@@ -21,6 +22,31 @@ export async function generateStaticParams() {
   return wines.map((note) => ({ slug: note.slug }));
 }
 
+/**
+ * 每支酒款獨立的 SEO 標題與摘要。
+ *
+ * 標題帶出品名、分類與站名，摘要則依指南型或品飲筆記型分流撰寫，
+ * 讓搜尋結果能直接帶出品項重點，而不是三頁共用同一句話。
+ */
+export async function generateMetadata({
+  params,
+}: WineDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const note = await getWineBySlug(slug);
+
+  if (!note) {
+    return { title: "找不到酒款筆記 | Amber Archive" };
+  }
+
+  return {
+    title: `${note.title} | 葡萄酒窖 | Amber Archive`,
+    description:
+      note.type === "Guide"
+        ? `${note.region} 評分框架整理，涵蓋 ${note.flavor_profile.join("、")}。`
+        : `${note.region}（${note.country}）${note.vintage}，個人評分 ${note.my_rating}，風味輪廓：${note.flavor_profile.join("、")}。`,
+  };
+}
+
 export default async function WineDetailPage({ params }: WineDetailPageProps) {
   const { slug } = await params;
   const note = await getWineBySlug(slug);
@@ -30,6 +56,11 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
   }
 
   const isGuide = note.type === "Guide";
+
+  // 價格紀錄依紀錄日由新到舊排列，讓讀者先看到最近一次的入手價位。
+  const sortedPurchaseRecords = [...(note.purchase_records ?? [])].sort(
+    (left, right) => right.date.localeCompare(left.date),
+  );
 
   const metaItems = isGuide
     ? [
@@ -96,6 +127,44 @@ export default async function WineDetailPage({ params }: WineDetailPageProps) {
       ) : (
         <ContentMetaGrid items={metaItems} />
       )}
+
+      {note.purchase_records?.length ? (
+        <section className="overflow-hidden rounded-xl border border-stone-200/12 bg-[#111318]">
+          <div className="border-b border-stone-200/10 px-5 py-3">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-stone-500 uppercase">
+              通路與價格紀錄
+            </p>
+          </div>
+          <dl className="divide-y divide-stone-200/10">
+            {sortedPurchaseRecords.map((record) => (
+              <div
+                key={`${record.channel}-${record.date}-${record.price}`}
+                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 py-4"
+              >
+                <dt className="text-sm">
+                  <Link
+                    href={`/wines?channel=${encodeURIComponent(record.channel)}#cellar-index`}
+                    className="inline-flex min-h-[44px] items-center border-b border-stone-200/20 text-stone-300 transition duration-150 hover:border-stone-200/45 hover:text-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                  >
+                    {record.channel}
+                  </Link>
+                </dt>
+                <dd className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                  <span className="font-mono tabular-nums text-base text-amber-200">
+                    NT${record.price.toLocaleString("en-US")}
+                  </span>
+                  <span className="font-mono tabular-nums text-xs text-stone-500">
+                    {record.date}
+                  </span>
+                  {record.note ? (
+                    <span className="text-xs text-stone-400">{record.note}</span>
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
 
       <WineSatCard note={note} />
 

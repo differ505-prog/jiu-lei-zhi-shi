@@ -1,9 +1,17 @@
 import { CategoryHero } from "@/components/category-hero";
-import { DrinkCard } from "@/components/drink-card";
 import { SectionHeading } from "@/components/section-heading";
+import { WineCatalog } from "@/components/wine-catalog";
 import { getAllWines } from "@/lib/mdx";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "葡萄酒窖｜通路價格紀錄與產區品種索引 | Amber Archive",
+  description:
+    "依好市多、量販與酒專通路、產區與葡萄品種交叉篩選高評分葡萄酒筆記，附實測入手價與紀錄日期。",
+};
 
 export default async function WinesPage() {
   const wines = await getAllWines();
@@ -160,9 +168,42 @@ export default async function WinesPage() {
         </section>
       ) : null}
 
+      <section id="cellar-index" className="scroll-mt-24 space-y-6">
+        <SectionHeading eyebrow="Cellar Index" title="酒窖索引" />
+
+        <Suspense fallback={<WineCatalogSkeleton />}>
+          <WineCatalog wines={wines} />
+        </Suspense>
+      </section>
+    </div>
+  );
+}
+
+function WineCatalogSkeleton() {
+  return (
+    <div className="space-y-6" aria-hidden="true">
+      <div className="space-y-5 rounded-xl border border-stone-200/10 bg-[#13151a] p-5 sm:p-6">
+        {[0, 1, 2].map((row) => (
+          <div key={row} className="space-y-3">
+            <div className="h-3 w-16 rounded-sm bg-[#181b21]" />
+            <div className="flex flex-wrap gap-2">
+              {[0, 1, 2, 3].map((chip) => (
+                <div
+                  key={chip}
+                  className="h-11 w-28 rounded-md bg-[#181b21]"
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {wines.map((note) => (
-          <DrinkCard key={note.slug} kind="wines" note={note} />
+        {[0, 1, 2].map((card) => (
+          <div
+            key={card}
+            className="h-72 rounded-xl border border-stone-200/10 bg-[#13151a]"
+          />
         ))}
       </div>
     </div>

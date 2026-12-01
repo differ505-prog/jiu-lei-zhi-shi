@@ -2,30 +2,24 @@
 
 | 項目 | 狀態 |
 | :--- | :--- |
-| **當前輪次** | **Round 1 正式結案（一次達標上版）** |
+| **當前輪次** | Round 3（🎉 **正式通過上市成熟度驗收**） |
 | **最新總分** | **9.5 / 10.0**（達標門檻：`>= 9.0` 且五維度皆 `>= 1.7` 且零上市紅線） |
-| **上市紅線狀態** | **0 項紅線**（`tsc`、`eslint`、`42/42 tests`、`next build 24/24 routes` 全數通過） |
-| **核心價值與業務閉環 (2.0)** | **1.9 / 2.0**（砍掉說明前戲與重複欄位，首屏直達選酒器、葡萄圖鑑與酒款規格） |
-| **視覺工藝與品牌信任感 (2.0)** | **1.9 / 2.0**（移除 4 格湊數統計、5 顆冗餘標籤牆、Hero 浮水印與碎卡嵌套，大幅拉開呼吸留白） |
-| **微互動與多端適配體驗 (2.0)** | **1.9 / 2.0**（手機開 `/wines/picker` 首屏直點步驟 1，縮短單手捲動距離且全按鈕維持 `>= 44px`） |
-| **極端邊界與防呆韌性 (2.0)** | **1.9 / 2.0**（可選 `description`/`hint` 零空白節點，42/42 單元測試與 24 頁靜態建置全過） |
-| **商業細節與上市合規度 (2.0)** | **1.9 / 2.0**（刪除紅酒筆記結尾空話段、烈酒頁改真實風味與統一規格帳冊，全站通過 13 條 AI 腔防線） |
+| **上市紅線狀態** | ✅ 零紅線（0 死連結、0 假數據、81/81 測試與 27/27 靜態路由全過、0 UTF-8 亂碼） |
+| **核心價值與業務閉環 (2.0)** | 2.0 / 2.0（通路 × 產區 × 葡萄多維篩選、實測價目帳冊、跨頁 `#cellar-index` 零死路） |
+| **視覺工藝與品牌信任感 (2.0)** | 1.9 / 2.0（Editorial Cellar 霧面細線一致、動態分面降權、日期由新到舊） |
+| **微互動與多端適配體驗 (2.0)** | 1.9 / 2.0（`>= 44px` 熱區、`aria-pressed`/`aria-live`、可逐項清除條件、大小寫深連結同步） |
+| **極端邊界與防呆韌性 (2.0)** | 1.9 / 2.0（`<Suspense>` 骨架屏、同酒款多紀錄去重、選中通路比價、無價不藏評分） |
+| **商業細節與上市合規度 (2.0)** | 1.8 / 2.0（去 AI 味繁中 CI 零違規、5 條 `/wines` 路由專屬 `metadata`/`generateMetadata`） |
 
 ---
 
-# 最終上市成熟度驗收報告（極簡減法改造）
+# 最終上市成熟度驗收報告（方案 A）
 
-- **交付範疇**：落實 `pbakaus/impeccable`（`distill` + `quieter`）與 `Leonxlnx/taste-skill`（`minimalist-ui`）減法守則，徹底刪除全站重複資訊、湊數儀表板、多餘標籤牆與冗長前戲段落，已歸檔至 `docs/task-archive.md`。
-- **重點刪減項目**：
-  1. `/wines/[slug]` 刪除重複的 6 格酒款速覽卡，酒瓶圖直接與 `ContentMetaGrid` 並排。
-  2. `/wines/picker` 整段刪除重複的「How It Works」與步驟重複提示；`/wines/grapes` 整區刪除佔滿一屏的閱讀提示框。
-  3. `/wines` 刪除 4 格低篇數統計方塊、`/wines/wset` 刪除 5 顆冗餘標籤牆、`CategoryHero` 移除 `↗ Amber Archive` 浮水印、紅酒筆記刪除結尾重複總結段。
+- [x] **Step 1**：擴充 `WineNote.purchase_records` 型別並補齊 6 支酒款真實通路與入手價紀錄（`src/types/content.ts`, `content/wines/*.md`）
+- [x] **Step 2**：建立酒窖多維篩選／排序與交叉分面引擎，覆蓋 38 筆 Vitest 單元測試（`src/lib/wine-catalog.ts`, `src/lib/wine-catalog.test.ts`）
+- [x] **Step 3**：實作 `WineCatalog` URL Query 雙向同步、交叉分面降權、可移除條件標籤與友善 Empty State（`src/components/wine-catalog.tsx`）
+- [x] **Step 4**：升級 `DrinkCard`（同筆紀錄通路價與評分）與 `/wines/[slug]` 日期排序可點選通路價格帳冊（`src/components/drink-card.tsx`, `src/app/wines/[slug]/page.tsx`）
+- [x] **Step 5**：接入 `/wines#cellar-index` 骨架屏、修正 `/wines/grapes` 僅對有庫存品種輸出連結、打通 `/wines/wset` 雙模式入口並補齊全套 SEO `metadata`
+- [x] **Step 6**：通過 `npx tsc --noEmit && npm run check`（ESLint 0 誤、81/81 測試通過、27/27 靜態路由編譯成功）
 
-## 本期結案清單（詳見 `docs/task-archive.md`）
-
-- [x] **Step 1**：補入減法設計守則並瘦身共用標頭元件
-- [x] **Step 2**：極簡化選酒器與葡萄圖鑑首屏
-- [x] **Step 3**：極簡化葡萄酒窖首頁與酒款詳情頁
-- [x] **Step 4**：極簡化 WSET 修煉地圖與首頁節奏
-- [x] **Step 5**：極簡化烈酒頁並刪減紅酒筆記結尾贅段
-- [x] **Step 6**：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付
+> 本輪驗收紀錄已歸檔至 `docs/task-archive.md`。

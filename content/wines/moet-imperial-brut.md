@@ -11,6 +11,10 @@ flavor_profile: ["青蘋果", "烤麵包", "柑橘皮", "白花"]
 my_rating: "8.8/10"
 tasting_date: "2026-06-28"
 tags: ["慶祝場合", "氣泡細緻", "開胃酒"]
+purchase_records:
+  - channel: "好市多"
+    price: 1499
+    date: "2026-06-28"
 ---
 
 ## 香氣與泡沫

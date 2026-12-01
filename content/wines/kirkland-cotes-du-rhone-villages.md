@@ -14,6 +14,11 @@ tags: ["法國紅酒", "南隆河", "GSM混釀", "村莊級AOC", "好市多常�
 business_pitch: "法國南隆河村莊級 AOC，比基礎隆河紅酒規範更嚴格，GSM 混釀帶熟莓果、可可與白胡椒，配烤肉跟台式熱炒都順口。"
 occasion:
   ["西餐牛排與紅肉應酬", "中菜桌菜與台式宴客", "怕澀客戶安全牌"]
+purchase_records:
+  - channel: "好市多"
+    price: 339
+    date: "2026-11-22"
+    note: "* 季節批次"
 wset:
   level: "L2"
   region_id: "rhone-and-barossa"

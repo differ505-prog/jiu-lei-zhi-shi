@@ -11,6 +11,10 @@ flavor_profile: ["百香果", "葡萄柚", "青草", "礦石"]
 my_rating: "8.7/10"
 tasting_date: "2026-06-14"
 tags: ["高酸度", "清爽", "海鮮友好"]
+purchase_records:
+  - channel: "酒專"
+    price: 1150
+    date: "2026-06-14"
 ---
 
 ## 風味輪廓

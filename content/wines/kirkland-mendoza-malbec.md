@@ -14,6 +14,11 @@ tags: ["阿根廷紅酒", "Mendoza", "Malbec", "高海拔產區", "好市多常�
 business_pitch: "阿根廷安地斯山腳高海拔的 Malbec，熟黑李與可可香氣明顯、單寧圓潤不咬口，配炭烤紅肉或牛排安全又討喜。"
 occasion:
   ["西餐牛排與紅肉應酬", "怕澀客戶安全牌", "高 CP 值日常聚餐"]
+purchase_records:
+  - channel: "好市多"
+    price: 299
+    date: "2026-11-24"
+    note: "+ 批次進貨"
 wset:
   level: "L2"
   winemaking_ids: ["oak-maturation"]

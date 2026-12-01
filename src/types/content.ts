@@ -52,6 +52,13 @@ export interface WineWsetMetadata {
   sat?: WsetSatProfile;
 }
 
+export interface WinePurchaseRecord {
+  channel: string;
+  price: number;
+  date: string;
+  note?: string;
+}
+
 export interface WineNote {
   slug: string;
   title: string;
@@ -71,6 +78,7 @@ export interface WineNote {
   business_pitch?: string;
   occasion?: string[];
   wset?: WineWsetMetadata;
+  purchase_records?: WinePurchaseRecord[];
   content: string;
 }
 

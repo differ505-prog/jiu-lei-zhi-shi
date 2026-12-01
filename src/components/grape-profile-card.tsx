@@ -1,17 +1,24 @@
+import Link from "next/link";
+
+import { ArrowRight } from "lucide-react";
+
 import { Tag } from "@/components/tag";
 import type { GrapeVarietyProfile } from "@/types/content";
 
 interface GrapeProfileCardProps {
   profile: GrapeVarietyProfile;
+  /** 該品種在酒窖中實際對應的酒款筆數；為 0 時不輸出跨頁連結。 */
+  cellarCount: number;
 }
 
-export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
+export function GrapeProfileCard({ profile, cellarCount }: GrapeProfileCardProps) {
   const hasBusinessBlock = Boolean(
     profile.businessPitch || profile.bestOccasions?.length,
   );
   const hasExamBlock = Boolean(
     profile.classicRegions?.length || profile.examTip,
   );
+  const cellarHref = buildCellarHref(profile);
 
   return (
     <article
@@ -40,6 +47,15 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
               常見中文／別名：{profile.aliases.join("、")}
             </p>
             <p className="text-sm leading-7 text-slate-300">{profile.summary}</p>
+            {cellarHref && cellarCount > 0 ? (
+              <Link
+                href={cellarHref}
+                className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-stone-200/20 text-sm text-stone-200 transition duration-150 hover:border-stone-200/45 hover:text-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+              >
+                在酒窖查看此品種（{cellarCount}）
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : null}
           </div>
         </div>
 
@@ -139,7 +155,7 @@ export function GrapeProfileCard({ profile }: GrapeProfileCardProps) {
               </div>
             ) : null}
             {profile.examTip ? (
-              <div className="space-y-2 rounded-2xl border border-stone-200/10 bg-[#181b21] p-4">
+              <div className="space-y-2 rounded-lg border border-stone-200/10 bg-[#181b21] p-4">
                 <p className="text-[11px] uppercase tracking-[0.25em] text-amber-300/80">
                   考點提示
                 </p>
@@ -164,4 +180,20 @@ function Stat({ label, value }: { label: string; value: string }) {
       <p className="text-sm text-stone-100">{value}</p>
     </div>
   );
+}
+
+/**
+ * 產生連往葡萄酒窖品種篩選的網址。
+ *
+ * 品種名若同時列出兩個寫法（例如 `Syrah / Shiraz`），只取第一個，
+ * 因為酒窖的品種篩選是單選，切成兩顆按鈕會讓讀者以為要挑一個名字。
+ */
+function buildCellarHref(profile: GrapeVarietyProfile): string | null {
+  const primaryName = profile.name.split("/")[0].trim();
+
+  if (!primaryName) {
+    return null;
+  }
+
+  return `/wines?grape=${encodeURIComponent(primaryName)}#cellar-index`;
 }

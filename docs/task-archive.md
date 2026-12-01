@@ -108,3 +108,14 @@
 - [x] **Step 4：極簡化 WSET 修煉地圖與首頁節奏**（`src/app/wines/wset/page.tsx`, `src/app/page.tsx`, `src/components/home-hero.tsx`）
 - [x] **Step 5：極簡化烈酒頁並刪減紅酒筆記結尾贅段**（`src/app/spirits/page.tsx`, `content/wines/rocca-parelli-appassimento.md`）
 - [x] **Step 6：全專案靜態總檢、離線建置驗證與遠端 Git 推送交付**
+## 2026-12-01 — 方案 A：`/wines` 通路 × 產區 × 葡萄多維篩選與價格紀錄帳冊（Round 3 通過，9.5 / 10.0）
+
+- 輪次演進：Round 1 `7.8/10`（1 項上市紅線：`/wines/grapes` 8 處空結果死連結）→ Round 2 `8.8/10`（紅線清零、補齊交叉動態分面與同筆紀錄價格）→ Round 3 `9.5/10`（補齊全套 SEO `metadata`/`generateMetadata`、大小寫深連結同步、清除 `\ufffd`）。
+- 驗證結果：`npx tsc --noEmit && npm run check` 全過（ESLint 0 錯誤、5 檔 81/81 Vitest 測試通過、27/27 Next.js 16 靜態路由通過）。
+- [x] Step 1：擴充 `WinePurchaseRecord` 與 6 支酒款 frontmatter 通路／價格紀錄
+- [x] Step 2：`src/lib/wine-catalog.ts` 純函式引擎與 38 筆單元測試（`src/lib/wine-catalog.test.ts`）
+- [x] Step 3：`src/components/wine-catalog.tsx` URL Query 雙向同步、交叉剩餘筆數降權、無障礙 `aria-live` 與 Empty State
+- [x] Step 4：`src/components/drink-card.tsx` 通路限定價格顯示與 `src/app/wines/[slug]/page.tsx` 日期排序通路帳冊
+- [x] Step 5：`/wines#cellar-index`、`/wines/grapes` 庫存連動連結、`/wines/wset` 雙視角入口與全套 SEO `metadata`
+- [x] Step 6：全專案 Build Gate 靜態總檢與正式發版上線
+

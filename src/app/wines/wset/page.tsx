@@ -17,6 +17,7 @@ import {
 } from "@/data/wset-red-wine";
 import { getAllWines } from "@/lib/mdx";
 import { computeWsetRedProgress } from "@/lib/wset-progress";
+import { getWineCatalogFacets } from "@/lib/wine-catalog";
 
 export const metadata: Metadata = {
   title: "紅酒商務實戰 × WSET 修煉地圖 | Amber Archive",
@@ -41,6 +42,44 @@ export default async function WsetRedWinePage() {
   const unlockedWinemakingCount = Object.keys(
     progress.unlockedWinemakingIds,
   ).length;
+
+  // 通路入口直接由酒窖的真實價格紀錄推導，只列出真的買過的通路。
+  const facets = getWineCatalogFacets(wines);
+  const cellarChannelHrefs = Object.fromEntries(
+    facets.channels.map((item) => [
+      item.value,
+      `/wines?channel=${encodeURIComponent(item.value)}#cellar-index`,
+    ]),
+  );
+
+  // 產區群入口只連到「酒窖裡真的有這批酒」的產區，其餘產區群維持純知識卡。
+  // 同一產區群命中多個產區時，取比對關鍵字最貼近的那個（例如南義與里奧哈優先 Rioja）。
+  const cellarRegionHrefs = Object.fromEntries(
+    wsetRedRegions.flatMap((region) => {
+      const matched = facets.regions
+        .flatMap((facet) => {
+          const hit = region.matchKeywords.find((keyword) =>
+            facet.value.toLowerCase().includes(keyword.toLowerCase()),
+          );
+
+          return hit ? [{ facet, rank: region.matchKeywords.indexOf(hit) }] : [];
+        })
+        .sort((left, right) => left.rank - right.rank);
+
+      if (matched.length === 0) {
+        return [];
+      }
+
+      const [first] = matched;
+
+      return [
+        [
+          region.id,
+          `/wines?region=${encodeURIComponent(first.facet.value)}#cellar-index`,
+        ],
+      ];
+    }),
+  );
 
   const dashboardStats = [
     {
@@ -134,7 +173,7 @@ export default async function WsetRedWinePage() {
             </div>
             <Link
               href="/wines"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-300/22 bg-amber-400/8 px-5 py-2.5 text-sm text-amber-100 transition duration-200 hover:bg-amber-500/18 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-amber-300/22 bg-amber-400/8 px-5 py-2.5 text-sm text-amber-100 transition duration-200 hover:bg-amber-500/18 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
             >
               前往葡萄酒窖
               <ArrowRight className="h-4 w-4" />
@@ -150,6 +189,8 @@ export default async function WsetRedWinePage() {
         winemakingTopics={wsetWinemakingTopics}
         progress={progress}
         wineTitlesBySlug={wineTitlesBySlug}
+        cellarRegionHrefs={cellarRegionHrefs}
+        cellarChannelHrefs={cellarChannelHrefs}
       />
 
       <WsetFlashcardDeck cards={wsetRedFlashcards} />
@@ -198,7 +239,7 @@ export default async function WsetRedWinePage() {
         </Link>
 
         <Link
-          href="/wines"
+          href="/wines#cellar-index"
           className="group rounded-xl border border-stone-200/10 bg-[#13151a] p-6 transition duration-200 hover:border-amber-400/20 hover:bg-amber-500/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
         >
           <div className="space-y-3">
